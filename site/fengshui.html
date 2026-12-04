@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тэнгэрийн зурлага · Фэн шуй</title><meta name="theme-color" content="#2A1424"><style>
+:root{--night:#2A1424;--night2:#3A1A31;--ink:#F6EAE4;--mute:#C3A3B0;--gold:#E8B86A;--line:#5A2F4A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,.serif{font-family:Lora,Georgia,serif;font-weight:400}
+.wrap{max-width:460px;margin:0 auto;padding:22px 22px 60px;position:relative;z-index:1}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.brand{font-size:15px;letter-spacing:.32em;text-transform:uppercase;font-family:Lora,Georgia,serif;color:var(--ink);text-decoration:none}
+.pill{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-size:38px;line-height:1.06;margin:0 0 14px;letter-spacing:-.015em}
+h1 i{font-style:italic}
+.lead{color:var(--mute);font-size:15px;margin:0 0 26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+.pair>div{padding:18px 0}
+.pair>div+div{border-left:1px solid var(--line);padding-left:16px}
+.pair>div:first-child{padding-right:16px}
+.lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+select{width:100%;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:18px;font-family:Lora,Georgia,serif;-webkit-appearance:none;appearance:none;border-radius:0;margin-bottom:12px}
+select:focus{outline:none;border-color:var(--ink)}
+option{background:var(--night)}
+.note{font-size:12px;color:var(--mute);margin:0 0 24px}
+.btn{display:block;width:100%;background:var(--ink);color:var(--night);border:0;padding:18px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.hide{display:none}
+.fade{animation:f .5s ease}@keyframes f{from{opacity:0}to{opacity:1}}
+.score{text-align:center;padding:26px 0 6px}
+.score .num{font-family:Lora,Georgia,serif;font-size:96px;line-height:1}
+.score .num small{font-size:28px;color:var(--mute)}
+.score .v{font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);font-size:20px;margin-top:6px}
+.who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:22px 0;text-align:center}
+.who>div{flex:1}
+.who b{display:block;font-family:Lora,Georgia,serif;font-weight:400;font-size:19px}
+.who span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.who .x{flex:0 0 30px;color:var(--gold);font-family:Lora,Georgia,serif;font-style:italic}
+.row{border-bottom:1px solid var(--line);padding:18px 0}
+.row .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.row .h span:first-child{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.row .h span:last-child{font-family:Lora,Georgia,serif;font-size:20px}
+.row .r{font-family:Lora,Georgia,serif;font-size:17px;margin-bottom:4px}
+.row p{margin:0;color:var(--ink);font-size:15px}
+.tr{height:1px;background:var(--line);margin:10px 0 2px;position:relative}
+.tr i{display:block;height:1px;background:var(--ink);position:relative}
+.tr i:after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.lock{border:1px solid var(--line);padding:22px 18px;margin-top:22px;text-align:center}
+.lock h2{font-size:24px;margin:0 0 8px}
+.lock p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lock input{width:100%;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font-size:17px;padding:10px;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-family:"Courier New",monospace;margin-bottom:6px}
+.lock input:focus{outline:none}
+.err{color:#D98A6A;font-size:13px;min-height:18px;margin-bottom:8px}
+.blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.6}
+.adv{border-top:1px solid var(--line);padding:20px 0}
+.adv h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400;margin:0 0 10px}
+.adv ul{margin:0;padding:0;list-style:none}.adv li{padding-left:20px;position:relative;margin:7px 0}.adv li:before{content:"—";position:absolute;left:0;color:var(--mute)}
+.foot{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:40px}
+
+.seg{display:flex;border:1px solid var(--line);margin-bottom:12px}.seg button{flex:1;background:none;border:0;color:var(--mute);padding:11px;font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.seg button.on{background:var(--ink);color:var(--night)}
+.kua{text-align:center;padding:24px 0 10px}.kua .num{font-family:Lora,Georgia,serif;font-size:110px;line-height:1}.kua .v{font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);font-size:19px}
+.compass{display:block;width:100%;max-width:320px;margin:10px auto}
+.dir{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0}
+.dir .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.dir .w{font-family:Lora,Georgia,serif;font-size:20px}
+.dir p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.dir.bad .k{color:#B97B66}
+.live{border:1px solid var(--line);padding:16px;text-align:center;margin-top:18px}
+.live .deg{font-family:Lora,Georgia,serif;font-size:34px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="theme">@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}html{background:#3B1A33!important;min-height:100%}body{min-height:100vh;background:linear-gradient(170deg,#2A1424 0%,#3B1A33 55%,#4A1F3A 100%) fixed!important}body{font-family:Lora,Georgia,serif!important}#sky{opacity:.7!important}</style>
+<style>
+.stp{min-height:72vh;display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.prog button{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;padding:4px 6px 4px 0;cursor:pointer}
+.prog .bar{flex:1;height:3px;background:rgba(246,234,228,.12)}.prog .bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.prog small{font-size:12px;letter-spacing:.12em;color:var(--mute);min-width:38px;text-align:right}
+.stp h1{font-size:30px;margin-bottom:8px;text-align:center}
+.stp .lead{text-align:center}
+.opts{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.opt{background:rgba(246,234,228,.05);border:1px solid var(--line);color:var(--ink);padding:15px 16px;font-family:inherit;font-size:16px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;border-radius:14px}
+.opt.on{border-color:var(--gold);background:rgba(232,184,106,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:20px 0}
+.chips .opt{border-radius:999px;padding:11px 16px;font-size:15px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0}
+.trio select{width:100%}
+.guide{display:flex;gap:10px;align-items:flex-start;margin:10px 0 16px}
+.guide .av{flex:0 0 42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F0C67A,#8E6A3E);display:grid;place-items:center;font-size:20px}
+.guide .bb{background:#F6EAE4;color:#2A1424;padding:11px 14px;border-radius:4px 16px 16px 16px;font-size:14.5px;line-height:1.45}
+.guide .bb b.n{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8E6A3E;margin-bottom:2px}
+.chart{width:100%;max-width:300px;margin:6px auto;display:block}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:10px 0}
+.signs div{padding:8px 2px}.signs b{display:block;font-family:Georgia,serif;font-weight:400;font-size:17px;color:var(--gold)}.signs span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.palms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0}
+.palms .opt{flex-direction:column;padding:10px 6px;text-align:center;font-size:13px;gap:6px}
+.palms svg{width:100%;height:auto}
+.load{position:relative;width:170px;height:170px;margin:18px auto}
+.load svg{width:100%;height:100%;transform:rotate(-90deg)}
+.load b{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:40px;font-weight:400}
+.chk{list-style:none;padding:0;margin:14px 0}.chk li{padding:7px 0 7px 30px;position:relative;color:var(--mute);transition:color .3s}
+.chk li:before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line)}
+.chk li.ok{color:var(--ink)}.chk li.ok:before{background:var(--gold);border-color:var(--gold)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin:18px 0}
+.bars .l{font-size:13px;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:6px;border-radius:3px;background:rgba(246,234,228,.12)}
+.lk{filter:blur(3px);opacity:.6}
+.trust{font-size:12.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+</style><!--FUNNEL--><script src="/bagts.js"></script>
+</head>
+<body><canvas id="sky"></canvas><div class="wrap">
+<header><a class="brand" href="index.html">Тэнгэрийн зурлага</a><div class="pill">№ 02</div></header>
+<section id="form" class="fade">
+<p class="kicker">Гэрийн фэн шуй</p>
+<h1>Таны <i>азтай зүг</i> аль нь вэ?</h1>
+<p class="lead">Төрсөн он, хүйсээр тань Гуа тоог тооцож, ор, ширээ, хаалга, мөнгөө аль зүгт байрлуулахыг гаргана.</p>
+<div class="lbl">Хүйс</div>
+<div class="seg" id="sex"><button data-v="m">Эрэгтэй</button><button data-v="f" class="on">Эмэгтэй</button></div>
+<div class="lbl" style="margin-top:18px">Төрсөн он</div>
+<select id="yr"></select>
+<p class="note">2-р сарын 4-нөөс өмнө төрсөн бол өмнөх оныг сонгоорой.</p>
+<button class="btn" id="go">Тооцоолох</button>
+</section>
+<section id="out" class="hide"></section>
+<p class="foot">© 2026 Тэнгэрийн зурлага</p>
+</div>
+<script>
+const SALT="zurlaga-fs::";
+const $=s=>document.getElementById(s);
+const PAY_URL="/#bagts"; // Byl checkout link
+const PAY_HASH="70dea42b25ce8b2cca4c90a39d1839e80e35eb9ef377c075a7c8a566613bb93a";
+(async()=>{const u=new URLSearchParams(location.search).get("u");if(!u)return;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"PAY:"+u));const hx=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hx===PAY_HASH){localStorage.setItem("zurlaga_fs","1");unlocked=true;const d=document.getElementById("det");if(d)d.classList.remove("blur");const l=document.getElementById("lock");if(l)l.remove();history.replaceState(null,"",location.pathname);try{const l=JSON.parse(localStorage.getItem("zurlaga_fs_last"));if(l)show(l[0],l[1])}catch(e){}const t=document.createElement("div");t.textContent="Төлбөр баталгаажлаа — тайлал нээгдлээ";t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F6EAE4;color:#2A1424;padding:10px 16px;font-size:13px;z-index:9";document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}}catch(e){}})();
+const DN={N:"Хойд",S:"Урд",E:"Зүүн",W:"Баруун",NE:"Зүүн хойд",SE:"Зүүн урд",NW:"Баруун хойд",SW:"Баруун урд"};
+const ANG={N:0,NE:45,E:90,SE:135,S:180,SW:225,W:270,NW:315};
+const GOOD={1:["SE","E","S","N"],2:["NE","W","NW","SW"],3:["S","N","SE","E"],4:["N","S","E","SE"],6:["W","NE","SW","NW"],7:["NW","SW","NE","W"],8:["SW","NW","W","NE"],9:["E","SE","N","S"]};
+const BAD={1:["W","NE","NW","SW"],2:["E","SE","S","N"],3:["SW","NW","NE","W"],4:["NW","SW","W","NE"],6:["SE","E","S","N"],7:["N","S","SE","E"],8:["S","N","E","SE"],9:["NE","W","SW","NW"]};
+const GN=[["Шэн Чи","Амжилт, эд баялаг","Мөнгө, ажил, бизнесийн хамгийн хүчтэй зүг."],["Тянь И","Эрүүл мэнд","Бие сэтгэлийн эрүүл мэнд, туслагч хүмүүсийн зүг."],["Ян Нянь","Хайр, гэр бүл","Хайр дурлал, гэр бүлийн эв найрамдлын зүг."],["Фу Вэй","Амар тайван, хувь хөгжил","Тогтвортой байдал, суралцах, бясалгалын зүг."]];
+const BN=[["Хо Хай","Саад бэрхшээл","Жижиг саад, бүтэлгүйтэл."],["У Гуй","Хэрүүл маргаан","Маргаан, алдагдал."],["Лю Ша","Хов жив","Хов жив, харилцааны асуудал."],["Жуэ Мин","Хамгийн хүнд зүг","Энд ор, ширээ тавихаас зайлсхий."]];
+const KEL={1:"Ус",2:"Шороо",3:"Мод",4:"Мод",6:"Төмөр",7:"Төмөр",8:"Шороо",9:"Гал"};
+const KCOL={1:"Хар, гүн хөх",2:"Шар, бор",3:"Ногоон",4:"Ногоон, цайвар хөх",6:"Цагаан, мөнгөлөг",7:"Цагаан, алтлаг",8:"Шар, шаргал",9:"Улаан, ягаан"};
+function red(n){while(n>9)n=String(n).split("").reduce((a,b)=>a+ +b,0);return n}
+function kua(y,s){const r=red(y%100);let k;if(s==="m"){k=y<2000?10-r:9-r;k=red(k);if(k===0)k=9;if(k===5)k=2}else{k=y<2000?r+5:r+6;k=red(k);if(k===5)k=8}return k}
+let sex="f";$("sex").onclick=e=>{const b=e.target.closest("button");if(!b)return;sex=b.dataset.v;[...$("sex").children].forEach(x=>x.classList.toggle("on",x===b))};
+const ys=[];for(let y=2010;y>=1950;y--)ys.push(y);$("yr").innerHTML=ys.map(y=>`<option ${y===1993?"selected":""}>${y}</option>`).join("");
+let unlocked=!!window.TZ_ACTIVE;try{unlocked=unlocked||localStorage.getItem("zurlaga_fs")==="1"}catch(e){}
+$("go").onclick=()=>show(+$("yr").value,sex);
+function wheel(k){const C=160,P=(r,a)=>{a=(a-90)*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]};let h=`<svg class="compass" viewBox="0 0 320 320"><g fill="none" stroke="#F6EAE4" stroke-width=".7"><circle cx="${C}" cy="${C}" r="150" stroke-opacity=".5"/><circle cx="${C}" cy="${C}" r="62" stroke-opacity=".3"/>`;
+ for(let i=0;i<8;i++){const[x1,y1]=P(62,i*45+22.5),[x2,y2]=P(150,i*45+22.5);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-opacity=".25"/>`}h+="</g>";
+ const g=GOOD[k],b=BAD[k];Object.keys(ANG).forEach(d=>{const gi=g.indexOf(d),bi=b.indexOf(d);const[x,y]=P(106,ANG[d]);const[lx,ly]=P(134,ANG[d]);
+  h+=`<text x="${lx}" y="${ly+4}" text-anchor="middle" fill="#C3A3B0" font-size="9" letter-spacing="1" font-family="Helvetica,Arial">${DN[d].toUpperCase()}</text>`;
+  if(gi>=0)h+=`<circle cx="${x}" cy="${y}" r="${14-gi*2}" fill="#E8B86A" fill-opacity="${.9-gi*.18}"/>`;else h+=`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#B97B66" stroke-opacity=".8"/>`});
+ h+=`<text x="${C}" y="${C+14}" text-anchor="middle" fill="#F6EAE4" font-family="Lora,Georgia,serif" font-size="40">${k}</text><text x="${C}" y="${C-20}" text-anchor="middle" fill="#C3A3B0" font-size="8" letter-spacing="2">ГУА</text></svg>`;return h}
+
+const KQ={1:"Би урсгал шиг уян хатан. Хаана ч зам олж, элбэг дэлбэг байдал руу урсдаг.",2:"Миний гэр бол тогтвортой, халуун дулаан суурь. Энд амар амгалан ургадаг.",3:"Би мод шиг өсөж, жил бүр илүү өндөр, илүү хүчтэй болдог.",4:"Шинэ санаа, шинэ боломж миний гэрт салхи шиг орж ирдэг.",6:"Би тодорхой, шийдэмгий. Миний гэр эмх цэгцтэй, эрх мэдэлтэй.",7:"Баяр баясгалан, элбэг дэлбэг байдал миний гэрийг дүүргэдэг.",8:"Миний суурь бат бөх. Баялаг, амар тайван миний гэрт үлддэг.",9:"Миний гэр гэрэл гэгээтэй. Нэр хүнд, аз жаргал энд асдаг."};
+function fsX(k,g,b){return{a:[`Хаалганы орчмыг өдөр бүр цэвэрхэн, гэрэлтэй байлга — энерги эндээс ордог`,`Хамгийн их цагаа өнгөрүүлдэг газраа (ор, ширээ, буйдан) <b>${DN[g[0]]}</b> эсвэл <b>${DN[g[1]]}</b> зүгт байрлуулахыг хичээ`,`Гэрийнхээ ${KEL[k]} махбодыг дэмжих өнгө (${KCOL[k]}) бүхий жижиг зүйлс нэм`,`Ургамал, цэцгээ эрүүл байлга — хатсан цэцэг энергийг доройтуулдаг`,`2027 онд гэрийн зүүн урд хэсгийг онцгой цэвэрхэн байлга — тэр нь эд баялгийн хэсэг`],
+v:[`Орныхоо толгойг <b>${DN[b[3]]}</b> зүг рүү харуулж унтах`,`Ажлын ширээндээ нүүрээ <b>${DN[b[3]]}</b> эсвэл <b>${DN[b[2]]}</b> зүг рүү харуулж суух`,`Гэрийн хаалганы яг эсрэг талд толь тавих — энергийг буцааж гаргадаг`,`Орны дээр хүнд тавиур, зураг өлгөх`,`Орны доор хуучин юм, хайрцаг хураах`,`Эвдэрсэн цаг, хагарсан аяга таваг хадгалах`,`2027 онд гэрийн хойд хэсэгт засвар, өрөмдлөг хийх`]}}
+function show(y,s){try{localStorage.setItem("zurlaga_fs_last",JSON.stringify([y,s]))}catch(e){}const k=kua(y,s),east=[1,3,4,9].includes(k),g=GOOD[k],b=BAD[k];
+ $("form").classList.add("hide");const o=$("out");o.classList.remove("hide");
+ const det=`
+ ${wheel(k)}
+ <div class="adv" style="border-top:0"><h3>Таны 4 азтай зүг</h3>${g.map((d,i)=>`<div class="dir"><div><div class="k">${GN[i][1]}</div><p>${GN[i][2]}</p></div><div class="w">${DN[d]}</div></div>`).join("")}</div>
+ <div class="adv"><h3>Зайлсхийх 4 зүг</h3>${b.map((d,i)=>`<div class="dir bad"><div><div class="k">${BN[i][1]}</div><p>${BN[i][2]}</p></div><div class="w">${DN[d]}</div></div>`).join("")}</div>
+ <div class="adv"><h3>Гэртээ хэрэгжүүлэх нь</h3><ul>
+ <li><b class="serif" style="font-weight:400">Ор:</b> толгойгоо <b>${DN[g[1]]}</b> (эрүүл мэнд) эсвэл <b>${DN[g[2]]}</b> (хайр) зүг рүү харуулж унт.</li>
+ <li><b class="serif" style="font-weight:400">Ажлын ширээ:</b> сууж байхдаа нүүрээ <b>${DN[g[0]]}</b> зүг рүү харуул. Ар талдаа хана байвал илүү сайн.</li>
+ <li><b class="serif" style="font-weight:400">Мөнгө, касс:</b> мөнгөний хайрцаг, сейф, бизнесийн бичиг баримтаа өрөөний <b>${DN[g[0]]}</b> хэсэгт хадгал.</li>
+ <li><b class="serif" style="font-weight:400">Бясалгал, ном:</b> <b>${DN[g[3]]}</b> хэсэгт тайван булан гарга.</li>
+ <li><b class="serif" style="font-weight:400">Хог, угаалгын өрөө:</b> <b>${DN[b[3]]}</b> эсвэл <b>${DN[b[0]]}</b> хэсэгт байвал муу энергийг «дардаг» тул сайн.</li>
+ <li><b class="serif" style="font-weight:400">Азтай өнгө:</b> ${KCOL[k]} — дэр, хөшиг, хивсээр оруулж болно.</li></ul></div>
+
+ <div class="adv"><h3>Өрөө бүрээр</h3>
+ <p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">Үүд, хаалга.</b> Гэрийн гол хаалга <b>${DN[g[0]]}</b> эсвэл <b>${DN[g[1]]}</b> зүг рүү харсан бол хамгийн ээлтэй. Хаалганы өмнө гутал, хог овоолуулахгүй, гэрэлтэй байлга — энерги эндээс ордог.</p>
+ <p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">Унтлагын өрөө.</b> Орыг хаалгатай шууд эгнээнд биш, хаалга харагдахуйц байрлуул. Орны доор юм хураахгүй, толь орыг тусгахаар бүү тавь. Толгойгоо <b>${DN[g[1]]}</b> зүг рүү харуулбал нойр сайжирна.</p>
+ <p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">Зочны өрөө.</b> Буйдангаа хананд түшүүлж, нүүрээ <b>${DN[g[2]]}</b> зүг рүү харуулбал гэр бүлийн эв найрамдал сайжирна. Өрөөний <b>${DN[g[0]]}</b> буланд ургамал эсвэл гэрэл тавь.</p>
+ <p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">Гал тогоо.</b> Зуух, плитка <b>${DN[b[0]]}</b> эсвэл <b>${DN[b[3]]}</b> хэсэгт байвал муу энергийг «шатаадаг» тул сайн. Зуух ба угаалтуурыг хооронд нь шууд нүүр тулгахгүй байлга.</p>
+ <p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">Ажлын булан.</b> Ширээгээ хаалга харагдахаар, ар талдаа хана байхаар тавь. Нүүрээ <b>${DN[g[0]]}</b> рүү харуулж, ширээн дээрээ ${KEL[k]} махбодын өнгө (${KCOL[k]}) нэм.</p></div>
+ <div class="adv"><h3>2027 оны гэрийн фэн шуй</h3>
+ <p style="margin:0 0 10px;font-size:14px;color:var(--mute)">2027 онд жилийн одод гэрийн хэсэг бүрт ингэж байрлана.</p>
+ ${[["N","5 шар","Хамгийн анхаарах хэсэг. Засвар, өрөмдлөг хийхгүй, тайван байлга. Металл хонх, зэс эдлэл тавь."],["W","2 хар","Эрүүл мэндийн од. Энд удаан суухгүй, металл чимэглэл тавь."],["NE","3 хөх","Маргааны од. Улаан өнгийн жижиг чимэглэл тавьж зөөлрүүл."],["E","7 улаан","Алдагдлын од. Ус (аквариум, усан ургамал) тавьж тайвшруул."],["SE","8 цагаан","Эд баялгийн од — 2027 оны хамгийн ээлтэй хэсэг. Цэвэрхэн, гэрэлтэй байлга, мөнгөний хайрцгаа энд тавь."],["S","4 ногоон","Суралцах, хайр дурлалын од. Ном, цэцэг тавь."],["SW","6 цагаан","Тусламж, эрх мэдлийн од. Удирдах ажлын ширээнд сайн."],["NW","1 цагаан","Карьер, шинэ боломжийн од. Ажлын бичиг баримтаа энд хадгал."],["C","9 улаан","Гэрийн төв — баяр баясгалан, нэр хүнд. Гэрэлтэй, цэвэр байлга."]].map(r=>`<div class="dir"><div><div class="k">${r[1]} од</div><p>${r[2]}</p></div><div class="w">${r[0]==="C"?"Төв":DN[r[0]]}</div></div>`).join("")}
+ <p style="margin:12px 0 0">${g.includes("SE")?"Таны азтай зүгүүдийн нэг болох зүүн урд хэсэг 2027 онд эд баялгийн одтой давхцаж байна — энэ хэсгийг онцгой анхаараарай.":"2027 онд гэрийн зүүн урд (эд баялаг) хэсэг таны хувьд ч мөнгө татах хамгийн хүчтэй газар байна."}</p></div>
+ <div class="adv"><h3>Анхаарах зүйлс</h3><ul>${fsX(k,g,b).a.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="adv"><h3>Зайлсхийх зүйлс</h3><ul>${fsX(k,g,b).v.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="adv"><h3>Гэртээ хэлэх үг</h3><p style="margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:19px;line-height:1.5">«${KQ[k]}»</p><p style="margin:10px 0 0;font-size:13px;color:var(--mute)">Гэрээ цэвэрлэсний дараа хаалган дээрээ зогсоод хэлээрэй.</p></div>
+ <div class="live"><div class="lbl" style="margin:0 0 6px">Утасны луужин</div><div class="deg" id="deg">—</div><p class="note" id="dn" style="margin:6px 0 12px">Утсаа хэвтээ барьж, луужинг асаагаарай.</p><button class="btn line" id="cmp" style="margin:0">Луужин асаах</button></div>`;
+ o.innerHTML=`<div class="fade">
+ <p class="kicker" style="text-align:center">${y} · ${s==="m"?"Эрэгтэй":"Эмэгтэй"}</p>
+ <div class="kua"><div class="num">${k}</div><div class="v">Гуа тоо · ${KEL[k]} махбод</div></div>
+ <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0;text-align:center">
+  <div style="padding:14px 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)">Бүлэг<b style="display:block;font-family:Lora,Georgia,serif;font-weight:400;color:var(--ink);font-size:15px;margin-top:6px;letter-spacing:0;text-transform:none">${east?"Зүүн гэрийн":"Баруун гэрийн"}</b></div>
+  <div style="padding:14px 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);border-left:1px solid var(--line)">Махбод<b style="display:block;font-family:Lora,Georgia,serif;font-weight:400;color:var(--ink);font-size:15px;margin-top:6px;letter-spacing:0;text-transform:none">${KEL[k]}</b></div>
+  <div style="padding:14px 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);border-left:1px solid var(--line)">Хамгийн азтай<b style="display:block;font-family:Lora,Georgia,serif;font-weight:400;color:var(--ink);font-size:15px;margin-top:6px;letter-spacing:0;text-transform:none">${DN[g[0]]}</b></div></div>
+ <p style="font-family:Lora,Georgia,serif;font-size:16px">${east?"Та «Зүүн гэрийн» бүлгийнх. Хойд, урд, зүүн, зүүн урд зүгүүд танд ээлтэй.":"Та «Баруун гэрийн» бүлгийнх. Баруун, баруун хойд, баруун урд, зүүн хойд зүгүүд танд ээлтэй."}</p>
+ <div id="det" class="${unlocked?"":"blur"}">${det}</div>
+ ${unlocked?"":`<div class="lock" id="lock"><h2>Бүрэн тайлал</h2><p>4 азтай, 4 зайлсхийх зүг, өрөө бүрийн зөвлөгөө (хаалга, унтлага, зочны өрөө, гал тогоо, ажлын булан), 2027 оны гэрийн фэн шуй, анхаарах ба зайлсхийх зүйлс, гэртээ хэлэх үг, утасны луужин.</p><a class="btn" href="${PAY_URL}" style="text-decoration:none;margin-bottom:14px">Тэнгэрийн багц · 4,900₮</a><p style="margin:0 0 10px;font-size:12px">QPay, SocialPay, банкны апп. Төлсний дараа тайлал автоматаар нээгдэнэ.</p></div>`}
+ <button class="btn line" id="again">Өөр хүнийг шалгах</button></div>`;
+
+ $("again").onclick=()=>{o.classList.add("hide");$("form").classList.remove("hide");scrollTo(0,0)};
+ const cb=$("cmp");if(cb)cb.onclick=startCompass;scrollTo(0,0)}
+function dirName(h){const ks=["N","NE","E","SE","S","SW","W","NW"];return DN[ks[Math.round(h/45)%8]]}
+async function startCompass(){try{if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")throw 0}
+ const on=e=>{let h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;$("deg").textContent=Math.round(h)+"°";$("dn").textContent="Утасны орой "+dirName(h)+" зүг рүү харж байна"};
+ addEventListener("deviceorientationabsolute",on);addEventListener("deviceorientation",on);$("dn").textContent="Утсаа эргүүлж үзээрэй…"}catch(e){$("dn").textContent="Луужин ажиллахгүй байна. Утасныхаа Compass аппыг ашиглаарай."}}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+(function(){const c=$("sky"),x=c.getContext("2d");function d(){c.width=innerWidth;c.height=innerHeight;let s=9;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=0;i<60;i++){x.fillStyle=`rgba(236,230,218,${.08+r()*.35})`;x.beginPath();x.arc(r()*c.width,r()*c.height,r()*1+.3,0,7);x.fill()}}d();addEventListener("resize",d)})();
+</script><script>
+// ===== funnel kit (shared) =====
+const fkEl=id=>document.getElementById(id);
+const fkGuide=t=>`<div class="guide"><div class="av">✦</div><div class="bb"><b class="n">Сахиус</b>${t}</div></div>`;
+const FK={st:{},hist:[],cur:0,S:[],N:1};
+function fkProg(n){return n?`<div class="prog"><button id="fkbk" aria-label="Буцах">‹</button><div class="bar"><i style="width:${n/FK.N*100}%"></i></div><small>${n}/${FK.N}</small></div>`:""}
+function fkGo(i,push=true){if(push)FK.hist.push(FK.cur);FK.cur=i;FK.S[i]();scrollTo(0,0);const b=fkEl("fkbk");if(b)b.onclick=()=>{if(FK.hist.length)fkGo(FK.hist.pop(),false)}}
+function fkRender(n,html,next){fkEl("stage").innerHTML=`<div class="stp fade">${fkProg(n)}${html}<div style="flex:1"></div>${next?`<button class="btn" id="fknx">${next}</button>`:""}</div>`}
+function fkPick(sel,fn,multi){document.querySelectorAll("#stage "+sel).forEach(b=>b.onclick=()=>{if(!multi)document.querySelectorAll("#stage "+sel).forEach(x=>x.classList.remove("on"));b.classList.toggle("on");fn(b)})}
+const fkOpts=(arr,cur)=>`<div class="opts">${arr.map(([v,t])=>`<button class="opt${cur===v?" on":""}" data-v="${v}">${t}</button>`).join("")}</div>`;
+function fkLoad(n,title,items,q,done){
+ fkRender(n,`<h1>${title}</h1><div class="load"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(246,234,228,.12)" stroke-width="4"/><circle id="fkrg" cx="50" cy="50" r="44" fill="none" stroke="#E8B86A" stroke-width="4" stroke-dasharray="276.5" stroke-dashoffset="276.5" stroke-linecap="round"/></svg><b id="fkpc">0%</b></div><ul class="chk">${items.map(t=>`<li>${t}</li>`).join("")}</ul><div id="fkqa"></div>`);
+ let p=0;const li=document.querySelectorAll("#stage .chk li"),step=100/(items.length+.2);
+ const tick=to=>new Promise(res=>{const t=setInterval(()=>{p++;fkEl("fkpc").textContent=p+"%";fkEl("fkrg").style.strokeDashoffset=276.5*(1-p/100);li.forEach((x,i)=>x.classList.toggle("ok",p>=(i+1)*step));if(p>=to){clearInterval(t);res()}},34)});
+ (q?tick(54).then(()=>new Promise(res=>{fkEl("fkqa").innerHTML=fkGuide("Дуусахын өмнө нэг асуулт.")+`<h1 style="font-size:23px">${q[0]}</h1>`+fkOpts(q[1]);fkPick(".opt",b=>{FK.st[q[2]]=b.dataset.v;fkEl("fkqa").innerHTML="";res()})})).then(()=>tick(100)):tick(100)).then(()=>setTimeout(done,350))}
+// түгжээтэй хэсгийг уншигдахгүй болгох
+function fkScr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L="аэиоунлмгсрт";while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/[А-яӨөҮүЁё]/g,()=>L[Math.random()*12|0])}
+function fkPolish(){const d=fkEl("det");if(!d||unlocked)return;d.dataset.orig=d.innerHTML;fkScr(d);d.style.maxHeight="620px";d.style.overflow="hidden";d.style.webkitMaskImage="linear-gradient(#000 40%,transparent)";d.style.maskImage="linear-gradient(#000 40%,transparent)"}
+setInterval(()=>{const d=fkEl("det");if(d&&unlocked&&d.dataset.orig){d.innerHTML=d.dataset.orig;delete d.dataset.orig;d.style.maxHeight="";d.style.webkitMaskImage="";d.style.maskImage="";d.classList.remove("blur")}},400);
+function fkWrap(after){const orig=show;show=function(...a){orig.apply(this,a);try{after&&after(...a)}catch(e){}fkPolish();const ag=[...document.querySelectorAll("#out button")].find(b=>/Өөр|Дахин/.test(b.textContent));if(ag)ag.onclick=()=>{fkEl("out").classList.add("hide");fkEl("form").classList.remove("hide");FK.hist=[];fkGo(0,false)}}}
+function fkStart(lastKey){fkEl("form").innerHTML='<div id="stage"></div>';fkGo(0,false);
+ setTimeout(()=>{let has=false;try{has=!!localStorage.getItem(lastKey)}catch(e){}if(unlocked&&!has&&fkEl("fkpd"))fkEl("fkpd").innerHTML=`<p class="trust" style="color:#9FD9A8;border:1px solid #9FD9A8;padding:10px;margin-top:14px">✓ Төлбөр баталгаажсан. Асуултуудад хариулахад бүрэн тайлал шууд нээгдэнэ.</p>`},900)}
+function fkTop(html){const f=document.querySelector("#out .fade");if(f)f.insertAdjacentHTML("afterbegin",html)}
+const fkYears=(def,lbl)=>{const ys=[];for(let y=2012;y>=1945;y--)ys.push(y);return`<select id="fkyr" style="margin-top:18px">${ys.map(y=>`<option value="${y}" ${y===def?"selected":""}>${lbl(y)}</option>`).join("")}</select>`};
+FK.N=4;FK.st={s:"f",y:1993,door:"",goal:-1};
+const FKD=[["N","Хойд"],["NE","Зүүн хойд"],["E","Зүүн"],["SE","Зүүн урд"],["S","Урд"],["SW","Баруун урд"],["W","Баруун"],["NW","Баруун хойд"],["?","Мэдэхгүй байна"]];
+FK.S=[
+()=>{fkRender(0,`<p class="kicker" style="text-align:center">Гэрийн фэн шуй</p><h1>Таны <i>азтай зүг</i> аль нь вэ?</h1><p class="lead">Төрсөн он, хүйсээр тань Гуа тоог тооцож, ор, ширээ, хаалга, мөнгөө аль зүгт байрлуулахыг гаргана.</p><svg viewBox="0 0 120 120" style="width:200px;margin:18px auto;display:block" fill="none" stroke="#E8B86A" stroke-width="1.2"><polygon points="60,6 98,22 114,60 98,98 60,114 22,98 6,60 22,22"/><circle cx="60" cy="60" r="30"/><path d="M60 30a15 15 0 0 1 0 30a15 15 0 0 0 0 30a30 30 0 0 1 0-60z" fill="#E8B86A" stroke="none" opacity=".85"/><circle cx="60" cy="45" r="4" fill="#2E1528"/><circle cx="60" cy="75" r="4" fill="#E8B86A"/></svg><p class="trust">4 алхам · 1 минут</p><div id="fkpd"></div>`,"Эхлэх");fkEl("fknx").onclick=()=>fkGo(1)},
+()=>{fkRender(1,`<h1>Таны хүйс</h1><p class="lead">Фэн шуйд Гуа тоог эрэгтэй, эмэгтэй хүнд өөрөөр тооцдог.</p>`+fkOpts([["f","👩 Эмэгтэй"],["m","👨 Эрэгтэй"]],FK.st.s));fkPick(".opt",b=>{FK.st.s=b.dataset.v;setTimeout(()=>fkGo(2),250)})},
+()=>{fkRender(2,`<h1>Таны төрсөн он</h1><p class="lead">2-р сарын 4-нөөс өмнө төрсөн бол өмнөх оныг сонгоорой.</p>${fkYears(FK.st.y,y=>String(y))}`,"Үргэлжлүүлэх");fkEl("fknx").onclick=()=>{FK.st.y=+fkEl("fkyr").value;fkGo(3)}},
+()=>{const k=kua(FK.st.y,FK.st.s);fkRender(3,`${fkGuide(`Таны Гуа тоо <i>${k}</i>. Та ${[1,3,4,9].includes(k)?"зүүн":"баруун"} бүлгийн хүн байна.`)}<h1>Гэрийн тань гол хаалга аль зүг рүү харсан бэ?</h1><p class="lead">Гэрээсээ гарахад нүүр тань харах зүг.</p><div class="chips">${FKD.map(([v,t])=>`<button class="opt${FK.st.door===v?" on":""}" data-v="${v}">${t}</button>`).join("")}</div>`);fkPick(".opt",b=>{FK.st.door=b.dataset.v;setTimeout(()=>fkGo(4),250)})},
+()=>{fkRender(4,`<h1>Гэртээ юуг хамгийн их сайжруулмаар байна вэ?</h1>`+fkOpts([["0","💰 Мөнгө, ажил"],["1","🌿 Эрүүл мэнд"],["2","💛 Хайр, гэр бүл"],["3","🕯 Амар тайван, хөгжил"]],String(FK.st.goal)));fkPick(".opt",b=>{FK.st.goal=+b.dataset.v;setTimeout(()=>fkGo(5),250)})},
+()=>fkLoad(0,"Таны гэрийн энергийг тооцоолж байна",["Гуа тоог тооцоолж байна","8 зүгийг таны энергид тааруулж байна","Хаалганы зүгийг шалгаж байна","2027 оны одны байрлалыг тооцоолж байна"],null,()=>show(FK.st.y,FK.st.s))];
+fkWrap((y,s)=>{if(!FK.st.door)return;const k=kua(y,s),g=GOOD[k],b=BAD[k];let t="";
+ if(FK.st.door!=="?"){const gi=g.indexOf(FK.st.door),bi=b.indexOf(FK.st.door);t+=gi>=0?`Таны гэрийн хаалга <b>${DN[FK.st.door]}</b> зүг рүү харсан нь таны «${GN[gi][1].toLowerCase()}» зүг. Маш ээлтэй! `:bi>=0?`Таны гэрийн хаалга <b>${DN[FK.st.door]}</b> зүг рүү харсан нь таны зайлсхийх зүгт байна. Түүнийг зөөлрүүлэх аргыг тайлалд бичсэн. `:""}
+ if(FK.st.goal>=0)t+=`Таны «${GN[FK.st.goal][1].toLowerCase()}»-ийн зүг бол <b>${DN[g[FK.st.goal]]}</b>.`;
+ if(t)fkTop(fkGuide(t))});
+fkStart("zurlaga_fs_last");
+</script>
+</body></html>

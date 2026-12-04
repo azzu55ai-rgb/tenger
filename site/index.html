@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хөх тэнгэрийн хүрд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE: тайван, ёслол мэт, хүндэтгэлтэй
+   IDEA: шөнийн хөх тэнгэр дор сүү өргөөд эргүүлдэг алтан хүрд
+   PICTURE: гурван цонхтой алтан хүрд, од гялалзсан тэнгэрт
+   COLOUR+TYPE: гүн хөх, нил ягаан туяа, алтан; Cormorant Garamond + Manrope
+   LAYOUT: нэг багана, утсанд тохирсон, хүрд дээр, захиа доор */
+:root{color-scheme:dark;--sky:#0a1230;--sky2:#1b1440;--gold:#e2c27a;--gold2:#b8924a;--ink:#f1ead8;--mute:#b9b3c9;--card:#121a3d;--line:#2c3566}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#24205a 0%,var(--sky2) 35%,var(--sky) 75%) fixed;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;margin-bottom:22px}
+header .brand{font-size:13px;color:var(--gold);letter-spacing:.04em}
+header h1{font-size:clamp(34px,9vw,46px);line-height:1.05;margin:6px 0 8px;font-weight:600;text-wrap:balance}
+header p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<svg class="stars" id="stars" aria-hidden="true"></svg>
+<div class="wrap">
+<header>
+  <div class="brand">Тэнгэрийн зурлага</div>
+  <h1>Хөх тэнгэрийн хүрд</h1>
+  <p>Сүүгээ өргөөд, өнөөдрийн бэлгэдлээ тэнгэрээс асуугаарай</p>
+</header>
+
+<style>
+.machine{background:linear-gradient(180deg,#2a2150,#151b42);border:1px solid var(--gold2);border-radius:26px;padding:18px 14px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,170,.25)}
+.labels,.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.labels div{text-align:center;font-size:13px;color:var(--gold)}
+.reels{margin-top:8px}
+.reel{height:112px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#070b22,#111a44 50%,#070b22);border:1px solid var(--line);position:relative}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,34,.85),transparent 28%,transparent 72%,rgba(7,11,34,.85));pointer-events:none}
+.strip{will-change:transform}
+.sym{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sym svg{width:52px;height:52px}
+.sym span{font-size:13px;color:var(--ink)}
+.machine.win{animation:glow 1.6s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 60px rgba(226,194,122,.8),inset 0 1px 0 rgba(255,230,170,.4)}}
+.name{display:block;width:100%;margin-top:16px;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1131;color:var(--ink)}
+.name:focus,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;font:600 17px Manrope,sans-serif;cursor:pointer;color:#1a1430;background:linear-gradient(180deg,#f0d491,#c9a052)}
+.btn[disabled]{opacity:.5;cursor:default}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0}
+.drop{position:fixed;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fffaf0;box-shadow:0 0 8px #fff;pointer-events:none;z-index:5;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translate(var(--dx),-260px);opacity:0}}
+</style>
+<section class="machine" id="machine" aria-label="Хүрд">
+  <div class="labels"><div>Тэнгэр</div><div>Сүлд</div><div>Өвгөдийн бэлэг</div></div>
+  <div class="reels">
+    <div class="reel"><div class="strip" id="r0"></div></div>
+    <div class="reel"><div class="strip" id="r1"></div></div>
+    <div class="reel"><div class="strip" id="r2"></div></div>
+  </div>
+  <input class="name" id="name" maxlength="24" placeholder="Таны нэр (заавал биш)" autocomplete="given-name">
+  <button class="btn" id="spin">Сүү өргөөд эргүүлэх</button>
+  <p class="hint" id="hint">Өдөрт нэг удаа эргүүлнэ</p>
+</section>
+
+<style>
+.msg{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;display:none}
+.msg.show{display:block;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.msg h2{font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--gold);font-weight:600}
+.msg .greet{color:var(--mute);margin:0 0 14px;font-size:15px}
+.part{padding:14px 0;border-top:1px solid var(--line)}
+.part h3{margin:0 0 4px;font-size:21px;font-weight:600}
+.part h3 small{font:500 13px Manrope,sans-serif;color:var(--gold);display:block}
+.part p{margin:0;font-size:16px}
+.saying{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.3;font-style:italic}
+.omen{display:flex;flex-wrap:wrap;gap:8px}
+.omen span{background:#0b1131;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.tailal{margin-top:6px;background:linear-gradient(180deg,#2b2253,#1d1a48);border:1px solid var(--gold2);border-radius:16px;padding:16px}
+.tailal h3{margin:0 0 6px;font-size:22px;color:var(--gold)}
+.tailal p{margin:0;font-size:17px;font-weight:500}
+.rare{display:none;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#c9a052,#f0d491);color:#1a1430;font-weight:600;text-align:center}
+.paid{margin-top:18px;border:1px dashed var(--gold2);border-radius:16px;padding:16px;text-align:center}
+.paid p{margin:0 0 4px;color:var(--mute);font-size:14px}
+.paid a{text-decoration:none}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+.foot button{background:none;border:0;color:var(--gold);text-decoration:underline;font:13px Manrope,sans-serif;cursor:pointer;min-height:44px}
+</style>
+<section class="msg" id="msg" aria-live="polite">
+  <div class="rare" id="rare">✦ Ховор хослол: Тэнгэрийн ивээл ✦</div>
+  <h2 id="title"></h2>
+  <p class="greet" id="greet"></p>
+  <div class="part"><h3 id="h0"></h3><p id="p0"></p></div>
+  <div class="part"><h3 id="h1"></h3><p id="p1"></p></div>
+  <div class="part"><h3 id="h2"></h3><p id="p2"></p></div>
+  <div class="part"><h3><small>Өвөг дээдсийн үг</small></h3><p class="saying" id="say"></p></div>
+  <div class="part"><h3><small>Өнөөдрийн бэлгэ</small></h3><div class="omen" id="omen"></div></div>
+  <div class="tailal"><h3>Тайлал</h3><p id="tailal"></p></div>
+  <div class="paid">
+    <p>Сахиусны бүтэн захиа, 2027 оны зурхай, фэн шуй зэрэг 7 уншлага</p>
+    <a class="btn" href="#bagts">Тэнгэрийн багцыг үзэх</a>
+  </div>
+</section>
+
+<style>
+.bag{margin-top:26px;background:linear-gradient(180deg,#221a4a,#141c44);border:1px solid var(--gold2);border-radius:22px;padding:22px 20px;scroll-margin-top:16px}
+.bag h2{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
+.bag .price{color:var(--gold);font-weight:600;margin:0 0 14px}
+.bag ul{list-style:none;padding:0;margin:0 0 6px}
+.bag li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.bag li b{color:var(--gold);font-weight:600;flex:none}
+.anchor{color:var(--mute);font-size:14px;margin:8px 0 14px}
+.anchor s{opacity:.7}
+.bag label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.two .btn{margin-top:0}
+.btn.ghost{background:#0b1131;color:var(--ink);border:1px solid var(--gold2)}
+.box{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#0b1131;border:1px solid var(--line);font-size:15px}
+.box.show{display:block}
+.box.ok{border-color:#3fbf95}
+.box.warn{border-color:#e8796b}
+.unl{display:none;margin-top:14px}.unl.show{display:block}
+.unl a{display:block;padding:14px;border-radius:14px;background:#0b1131;border:1px solid var(--line);margin-top:8px;color:var(--ink);text-decoration:none}
+.unl a small{display:block;color:var(--mute)}
+</style>
+<section class="bag" id="bagts" aria-label="Тэнгэрийн багц">
+  <h2>Тэнгэрийн багц</h2>
+  <p class="price">30 хоног · 4,900₮</p>
+  <ul>
+    <li><b>✦</b>Сахиусны бүтэн захиа</li>
+    <li><b>✦</b>2027 Гал хонин жилийн зурхай</li>
+    <li><b>✦</b>Фэн шуй: азтай зүг, өрөө бүрийн зөвлөгөө</li>
+    <li><b>✦</b>Тоон зурхай</li>
+    <li><b>✦</b>Хосын тохироо</li>
+    <li><b>✦</b>Зүүдний тайлал</li>
+    <li><b>✦</b>Төрсөн өдрийн тайлал</li>
+  </ul>
+  <p class="anchor">Тусад нь авбал <s>27,400₮</s>. Багцаар 30 хоног бүгдийг нь хязгааргүй уншина.</p>
+
+  <label for="ph">Утасны дугаар (эрх тань энэ дугаарт нээгдэнэ)</label>
+  <input class="name" id="ph" inputmode="numeric" maxlength="12" placeholder="99xxxxxx" autocomplete="tel" style="margin-top:0">
+  <div class="two" style="margin-top:10px">
+    <button class="btn" id="payBtn" disabled>Төлөх · 4,900₮</button>
+    <button class="btn ghost" id="openBtn">Багцаа нээх</button>
+  </div>
+
+  <div class="box" id="confirm">
+    <p style="margin:0 0 10px"><b id="cPh"></b> дугаарт 30 хоногийн эрх нээгдэнэ. Byl-ийн төлбөрийн хуудсан дээр <b>яг энэ дугаараа</b> бичээрэй.</p>
+    <a class="btn" id="goPay" href="#" target="_blank" rel="noopener">Зөв, төлбөр рүү орох</a>
+    <p class="hint" style="text-align:left">Төлсний дараа энд буцаж ирээд "Багцаа нээх" дээр дарна.</p>
+  </div>
+  <div class="box" id="res"></div>
+  <div class="unl" id="unl"></div>
+</section>
+
+<p class="foot">Бэлгэдэл нь сэтгэл сэргээх, бодуулах зорилготой.<br>
+<button id="reset" type="button" hidden>Демо: дахин эргүүлэх</button></p>
+</div>
+
+<script>
+{
+// ===== ТОХИРГОО =====
+const BYL_LINK = "#"; // Byl.mn checkout холбоосоо энд тавина
+const RARE = [0,0,4]; // Нар + Шонхор + Сүү
+
+// ===== БЭЛГЭДЛҮҮД (SVG дүрс) =====
+const G = 'fill="none" stroke="#e2c27a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const I = {
+ nar:`<svg viewBox="0 0 48 48" ${G}><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg>`,
+ sar:`<svg viewBox="0 0 48 48" ${G}><path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z"/></svg>`,
+ od:`<svg viewBox="0 0 48 48" ${G}><path d="M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/></svg>`,
+ salhi:`<svg viewBox="0 0 48 48" ${G}><path d="M6 18h24a5 5 0 1 0-5-5M6 26h32a5 5 0 1 1-5 5M6 34h16"/></svg>`,
+ ayanga:`<svg viewBox="0 0 48 48" ${G}><path d="M27 4L11 27h11l-3 17 18-25H25z"/></svg>`,
+ shonhor:`<svg viewBox="0 0 48 48" ${G}><path d="M4 20c8-2 14 0 20 6 6-6 12-8 20-6-6 2-10 6-12 12l-8 8-8-8c-2-6-6-10-12-12z"/><circle cx="24" cy="22" r="2"/></svg>`,
+ buga:`<svg viewBox="0 0 48 48" ${G}><path d="M18 22c-4-3-6-8-5-14M13 13l-5-3M15 17l-6 1M30 22c4-3 6-8 5-14M35 13l5-3M33 17l6 1M18 22h12l-2 14-4 6-4-6z"/></svg>`,
+ chono:`<svg viewBox="0 0 48 48" ${G}><path d="M12 8l6 10h12l6-10 2 16-6 10-8 6-8-6-6-10z"/><path d="M19 26h1M28 26h1M22 34h4"/></svg>`,
+ mori:`<svg viewBox="0 0 48 48" ${G}><path d="M14 42l2-12c-4-2-6-6-4-10l8-12 4 4 6-2c6 4 10 10 10 16l-6 2-6-6-4 8 2 12"/></svg>`,
+ hun:`<svg viewBox="0 0 48 48" ${G}><path d="M14 14a5 5 0 1 1 6 5c-2 4-1 9 3 11h14c-2 6-8 9-15 9S8 36 8 30h14"/><path d="M10 14l-4 1"/></svg>`,
+ uul:`<svg viewBox="0 0 48 48" ${G}><path d="M4 40l14-24 8 12 6-8 12 20z"/><path d="M14 23l4 3 4-3"/></svg>`,
+ us:`<svg viewBox="0 0 48 48" ${G}><path d="M24 6s-12 14-12 22a12 12 0 0 0 24 0C36 20 24 6 24 6z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg>`,
+ gal:`<svg viewBox="0 0 48 48" ${G}><path d="M24 42c-8 0-12-6-12-12 0-8 8-12 8-22 6 4 8 8 8 12 2-2 3-4 3-6 4 4 5 10 5 16 0 6-4 12-12 12z"/></svg>`,
+ hadag:`<svg viewBox="0 0 48 48" ${G}><path d="M10 8c6 4 6 12 0 16s-6 12 0 16M22 8c6 4 6 12 0 16s-6 12 0 16"/><path d="M10 8h12M10 40h12M28 14h10M28 24h12M28 34h10"/></svg>`,
+ suu:`<svg viewBox="0 0 48 48" ${G}><path d="M12 18h24l-3 22H15z"/><path d="M10 18h28M18 10c0 4 4 4 4 8M26 8c0 4 4 4 4 8"/></svg>`
+};
+
+const R = [
+ [["nar","Нар"],["sar","Сар"],["od","Од"],["salhi","Салхи"],["ayanga","Аянга"]],
+ [["shonhor","Шонхор"],["buga","Буга"],["chono","Чоно"],["mori","Морь"],["hun","Хун"]],
+ [["uul","Уул"],["us","Ус"],["gal","Гал"],["hadag","Хадаг"],["suu","Сүү"]]
+];
+
+// ===== 45 ХЭСЭГ: 15 бэлгэдэл × 3 хувилбар =====
+const T = [
+ [ // Нар
+ "Өнөөдөр Хөх тэнгэр танд нарны илч хайрлаж байна. Удаан хойшлуулсан ажлаа эхлүүлэх, өөрийгөө ил гаргах сайн өдөр. Бусдын өмнө үгээ хэлэхээс бүү ай.",
+ "Нар мандахад харанхуй аяндаа арилдаг. Сүүлийн үед дарамталж байсан бодол өнөөдөр гэрэлтэй тал руугаа эргэнэ. Өглөөгөө идэвхтэй эхлүүлбэл өдөр тань бүхэлдээ бүтэмжтэй өнгөрнө.",
+ "Тэнгэр өнөөдөр таныг гэрэл гэгээгээр ивээж байна. Таны дулаан зан эргэн тойрныхонд тань хүч өгөх өдөр. Хэн нэгэнд урам хайрлавал тэр нь танд хоёр дахин эргэж ирнэ."],
+ [ // Сар
+ "Өнөөдөр Хөх тэнгэр танд нам гүм, дотоод хараа хайрлаж байна. Гадны шуугианаас илүү дотоод дуу хоолой тань тод сонсогдох өдөр. Шийдвэр гаргахдаа бусдын үгнээс илүү зөн совиндоо итгээрэй.",
+ "Сар харанхуйд ч зам гэрэлтүүлдэг. Ойлгомжгүй мэт санагдаж буй асуудлын хариу өнөөдөр орой болох тусам тодорно. Өдрийн төгсгөлд өөртөө чимээгүй цаг гаргаарай.",
+ "Тэнгэр өнөөдөр таныг амраан тайвшруулахыг хүсч байна. Бие сэтгэлээ сонсож, хэт ачаалахгүй байх нь хамгийн зөв сонголт. Зүүдэндээ анхаарал хандуулаарай, тэнд дохио байж болно."],
+ [ // Од
+ "Өнөөдөр тэнгэрийн одод таны мөрөөдлийг сануулж байна. Удаан хадгалсан хүслээ дахин бодож, түүн рүү жижиг ч гэсэн алхам хийх өдөр. Том зорилго ч нэг алхмаас эхэлдэг.",
+ "Од алс хол байсан ч зам заадаг. Ирээдүйн төлөвлөгөөгөө өнөөдөр цаасан дээр буулгавал илүү бодитой болно. Таныг зөв зүг рүү чиглүүлж буй хүмүүсийг сонсоорой.",
+ "Шөнийн тэнгэрт од бүр өөрийн байртай байдаг шиг та ч өөрийн гэсэн замтай. Өнөөдөр өөрийгөө бусадтай харьцуулах хэрэггүй. Өөрийн хурдаар явахад л хангалттай."],
+ [ // Салхи
+ "Өнөөдөр тэнгэр өөрчлөлтийн салхи илгээж байна. Хуучин зуршил, хэрэггүй зүйлээ орхиход тохиромжтой өдөр. Гэнэтийн мэдээ, урилга ирвэл нээлттэй хүлээн аваарай.",
+ "Салхи үүлийг туугаад тэнгэрийг цэлмээдэг. Сэтгэлд тань хуримтлагдсан бухимдал өнөөдөр сарних боломжтой. Гадаа гарч цэвэр агаар авах нь танд үнэхээр тустай.",
+ "Тал нутгийн салхи хэзээ ч нэг газар зогсдоггүй. Өнөөдөр хөдөлгөөн, аялал, шинэ танил таныг хүлээж байна. Төлөвлөөгүй зүйлд ч бас аз байдгийг санаарай."],
+ [ // Аянга
+ "Өнөөдөр тэнгэр танд аянгын хүч илгээлээ. Удаан эргэлзсэн асуудлаа шийдэх зориг орж ирэх өдөр. Гэхдээ уураа барьж, хүч чадлаа зөв зүйлд зарцуулаарай.",
+ "Аянга цахих мөчид бүх зүйл тод харагддаг. Өнөөдөр гэнэт нэг ойлголт, санаа төрж магадгүй, түүнийгээ бичиж аваарай. Тэр санаа цаашдын замыг тань өөрчилж болно.",
+ "Тэнгэр нүргэлэхэд газар сэрдэг. Нойрмог байсан ажил хэрэг тань өөнөөдөр хөдөлгөөнд орно. Хурдан шийдэх хэрэгтэй ч үгээ цэгнэж хэлээрэй."]
+];
+T[4][2]=T[4][2].replace("өөнөөдөр","өнөөдөр");
+
+const S = [
+ [ // Шонхор
+ "Таны өнөөдрийн сүлд бол шонхор. Шонхор өндрөөс бүх зүйлийг тод хардаг. Жижиг асуудалд гацахгүй, том зургаа харвал зөв шийдэл олдоно.",
+ "Шонхор олзоо хармагц цаг алдалгүй шумбадаг. Өнөөдөр боломж гарч ирвэл удаан бодолгүй барьж аваарай. Таны шуурхай шийдвэр өнөөдөр үр дүнгээ өгнө.",
+ "Шонхор ганцаараа ч эрх чөлөөтэй ниснэ. Өнөөдөр бусдын зөвшөөрөл хүлээлгүй, өөрийн зөв гэснээ хий. Бие даасан байдал тань өнөөдрийн хүч."],
+ [ // Буга
+ "Таны өнөөдрийн сүлд бол буга. Буга эелдэг атлаа үргэлж сэрэмжтэй байдаг. Хүнтэй харьцахдаа зөөлөн байх тусам таны үг хүнд илүү хүрнэ. Яаралгүй, эргэн тойрноо ажиглаад алхам бүрээ тунгаан хийгээрэй.",
+ "Буга бол эртний монголчуудын ариун амьтан. Өнөөдөр таны эелдэг зан, гоо сайхныг мэдрэх чадвар тань илүү тод гарна. Гэрээ цэгцлэх, өөрийгөө арчлах сайхан өдөр.",
+ "Бугын эвэр жил бүр шинэчлэгддэг. Өнөөдөр та ч гэсэн хуучнаа орхиж, шинээр сэргэх боломжтой. Ядарсан бол амраарай, энэ бол сул тал биш."],
+ [ // Чоно
+ "Таны өнөөдрийн сүлд бол чоно. Чоно сүргээ хэзээ ч орхидоггүй. Өнөөдөр гэр бүл, ойр дотны хүмүүстэйгээ илүү цаг гаргавал сэтгэл тань тэнцвэрждэг.",
+ "Чоно зөнгөөрөө замаа олдог. Өнөөдөр нэг хүн эсвэл нөхцөл байдал танд эргэлзээтэй санагдвал тэр мэдрэмжээ бүү үл тоо. Болгоомжтой байх нь таныг хамгаална.",
+ "Чоно тэвчээртэй хүлээж, яг зөв мөчид хөдөлдөг. Өнөөдөр яарах хэрэггүй, таны цаг удахгүй ирнэ. Хүчээ хуримтлуулах өдөр."],
+ [ // Морь
+ "Таны өнөөдрийн сүлд бол морь. Морь бол монгол хүний хийморь. Өнөөдөр хийморь тань сэргэж, ажил хэрэг тань урагштай байна.",
+ "Хүлэг морь хол замыг туулж чаддаг. Удаан үргэлжилсэн ажлаа өнөөдөр бүү орхи, барианд ойртож байна. Бага зэрэг тэвчвэл ялалт таных.",
+ "Морь эзнээ таньдаг, итгэлтэй нөхөр. Өнөөдөр танд итгэдэг хүмүүсээ үнэлж, тэдэнд талархлаа илэрхийлээрэй. Найрсаг харилцаа тань аз авчирна."],
+ [ // Хун
+ "Таны өнөөдрийн сүлд бол хун. Хун насаараа нэг ханьтай үнэнч шувуу. Өнөөдөр хайр сэтгэл, хамтын харилцаандаа анхаарал хандуулах өдөр.",
+ "Хун усан дээр тайван хөвөх мэт харагдавч хөл нь зогсолтгүй хөдөлдөг. Өнөөдөр таны нүдэнд үл харагдах хичээл зүтгэл үр дүнгээ өгч эхэлнэ. Хийж буй зүйлдээ итгэлтэй байгаарай.",
+ "Хун бол цэвэр ариун байдлын бэлгэдэл. Өнөөдөр бодол санаа, үг яриагаа цэвэр байлгавал сайн үйл таныг дагана. Хов живээс хол байгаарай."]
+];
+S[2][0]=S[2][0].replace("тэнцвэрждэг","тэнцвэржинэ");
+
+const B = [
+ [ // Уул
+ "Уул салхи шуурганд ч хөдөлдөггүй. Бусдын үгэнд амархан ганхалгүй, байр сууриа хадгалаарай. Таны тогтвортой байдал өнөөдөр бусдад түшиг болно.",
+ "Өвгөд маань уулаа тахиж, хүч авдаг байжээ. Өнөөдөр өндөрлөг газар гарах, эсвэл зүгээр л холын уулс руу харж амсхийх нь танд хүч өгнө. Гүнзгий амьсгаа аваад, зорилгоо өөртөө дахин сануулаарай.",
+ "Уул нэг өдөр босдоггүй. Өнөөдөр хурдан үр дүн хүлээхээс илүү бага багаар бат суурь тавих нь чухал. Мөнгө, хадгаламжаа эмхлэхэд тохиромжтой өдөр."],
+ [ // Ус
+ "Ус саад тулбал тойрч урсаад, эцэст нь далайд хүрдэг. Өнөөдөр хэн нэгэнтэй маргахын оронд уян хатан байвал зорьсондоо хүрнэ. Хуучин гомдлоо усанд урсгах мэт тавьж явуулах нь сэтгэлийг тань хөнгөлнө.",
+ "Монгол ээжүүд өглөө бүр цэвэр ус авчирч, гэрээ ариусгадаг байжээ. Өнөөдөр ус их ууж, гэрээ цэгцэлж, бие сэтгэлээ сэргээх нь танд сайн. Цэвэр орчинд шинэ санаа төрдөг.",
+ "Ус бүх амьд зүйлийг тэжээдэг. Өнөөдөр таны халамж хэн нэгэнд маш их хэрэгтэй байж магадгүй. Ойр дотны хүнээ асууж сураглаарай."],
+ [ // Гал
+ "Гал бол гэрийн голомт, амьдралын үргэлжлэл. Өнөөдөр гэр бүлийн дулаан уур амьсгалыг хамгаалах өдөр. Хамтдаа хооллож, ярилцах нь аз авчирна.",
+ "Гал дүрэлзэхэд хүйтэн ухардаг. Өнөөдөр таны дотоод эрч хүч, хүсэл тэмүүлэл өндөр байна. Хийхийг хүссэн ажлаа эхлүүлэхэд тохиромжтой.",
+ "Гал дулаацуулж ч чадна, түлж ч чадна. Өнөөдөр сэтгэл хөдлөлөө хянаж, ууртай үедээ шийдвэр бүү гарга. Тайван байх нь таны хамгийн том хүч."],
+ [ // Хадаг
+ "Хадаг бол хүндэтгэл, ариун сэтгэлийн бэлгэдэл. Өнөөдөр ахмад хүн, багш, эцэг эхдээ хүндэтгэл үзүүлбэл ерөөл хүртэнэ. Ганц утасны дуудлага ч хангалттай.",
+ "Хадаг барьж золгоход хоёр сэтгэл нийлдэг. Өнөөдөр муудалцсан хүнтэйгээ эвлэрэх боломж нээгдэнэ. Эхний алхмыг та хийгээрэй.",
+ "Цэнхэр хадаг хөх тэнгэрийн өнгийг илэрхийлдэг. Өнөөдөр тэнгэрийн ивээл таны дээр байна. Сайн үйл хийвэл түүний буян удахгүй эргэж ирнэ."],
+ [ // Сүү
+ "Сүү бол цагаан сэтгэл, цагаан замын бэлгэдэл. Өнөөдөр эхлүүлсэн ажил тань цагаан замтай, бүтэмжтэй байна. Зорилгоо ариун сэтгэлээр эхлүүлээрэй.",
+ "Монгол ээжүүд хол замд гарах хүний хойноос сүү өргөж үлддэг. Өнөөдөр таны төлөө хэн нэгэн сэтгэл зовж, ерөөж байгаа. Тэр хүндээ дулаан үг хэлээрэй.",
+ "Сүү тэжээж, хүч өгдөг. Өнөөдөр өөрийгөө сайн хооллож, биеэ арчлах өдөр. Эрүүл бие бол бүх аз жаргалын эх."]
+];
+
+// ===== 30 өвгөдийн үг (зүйр үгийн хэв маягтай, шинээр зохиосон) =====
+const SAY = [
+"Нам гүм урсах ус хадыг ч элээдэг. Тэвчээр бол таны хүч.",
+"Уулын оройд хүрсэн хүн замынхаа чулууг гомдоллодоггүй.",
+"Цагаан сэтгэлээр эхэлсэн зам цагаан байдаг.",
+"Хийморь сэргэсэн хүнд хол зам ойрхон.",
+"Голомтоо сахисан хүний гал унтардаггүй.",
+"Тэнгэр харж байгаа, сайн үйл чинь хэзээ ч дэмий болохгүй.",
+"Яарсан морь замдаа цуцна, тайван морь барианд хүрнэ.",
+"Салхи эргэдэг, сайхан өдөр ч бас эргэж ирнэ.",
+"Од алс хол ч зам заадаг. Мөрөөдлөө бүү орхи.",
+"Ганц мод ой болдоггүй. Ойр дотныхноо түшиг болго.",
+"Үгээ цэгнэвэл үнэ цэнэтэй, хэтрүүлбэл хөнгөн.",
+"Өглөөний нар өдрийн ажлыг гэрэлтүүлнэ.",
+"Хүчтэй нь биш, тэвчээртэй нь ялна.",
+"Ус уусан худгаа бүү март.",
+"Уучилж чадсан хүний сэтгэл уудам.",
+"Тэнгэрт хүрэх шат ч нэг гишгүүрээс эхэлнэ.",
+"Бугын эвэр унаад ч дахин ургадаг. Унасан газраасаа бос.",
+"Чоно сүргээ орхидоггүй, хүн ураг төрлөө орхидоггүй.",
+"Шонхор өндөрт нисдэг ч газраа мартдаггүй.",
+"Хун усан дээр тайван ч хөл нь амардаггүй.",
+"Аянга түр зуур ч гэрэл нь удаан санагдана.",
+"Сар бүтэн ч, хагас ч гэрэлтэй байдаг.",
+"Хадаг барьсан гарт хар санаа байдаггүй.",
+"Сүү өргөсөн замд саад бага.",
+"Хүнд хийсэн сайн үйл тэнгэрт бичигддэг.",
+"Тайван сэтгэл бол хамгийн том баялаг.",
+"Өнөөдөр тарьсан үр маргаашийн тэжээл.",
+"Зөн совингоо сонсдог хүн замаа алддаггүй.",
+"Өвөг дээдэс хүч өгдөг, алхам хийх нь чиний үүрэг.",
+"Үүл хэдий бүрхсэн ч тэнгэр үргэлж хөх хэвээр."
+];
+
+// ===== ТАЙЛАЛ: А (Тэнгэр×Сүлд — юунаас зайлсхийх) + Б (Бэлэг×Тэнгэр — юу хийх) = 125 өөр тайлал =====
+const TA = [
+ ["Өнөөдөр бусдын шийдвэрийг хүлээж суух өдөр биш.","Өнөөдөр хүнд хатуу үг хэлж, хурцаар ярих хэрэггүй.","Өнөөдөр ганцаараа бүхнийг үүрэх гэж бүү зүтгэ.","Өнөөдөр эхлүүлсэн ажлаа хагас дутуу орхих хэрэггүй.","Өнөөдөр сэтгэлээ нууж, дотроо дарах хэрэггүй."],
+ ["Өнөөдөр гэнэтийн сэтгэл хөдлөлөөр шийдвэр гаргах хэрэггүй.","Өнөөдөр яарч шийдвэр гаргах, хүнтэй маргах өдөр биш.","Өнөөдөр шинэ хүнд хэт амархан итгэх хэрэггүй.","Өнөөдөр биеэ хэт ачаалж, оройтож унтах хэрэггүй.","Өнөөдөр хайртай хүнээ буруутгаж, гомдол дэлгэх хэрэггүй."],
+ ["Өнөөдөр жижиг алдаанд гацаж, том зорилгоо мартах хэрэггүй.","Өнөөдөр өөрийгөө бусадтай харьцуулах хэрэггүй.","Өнөөдөр мөрөөдлөө бусдад хэт эрт дэлгэх хэрэггүй.","Өнөөдөр төлөвлөөгүй том зардал гаргах хэрэггүй.","Өнөөдөр хов жив, бусдын тухай яриаг дэмжих хэрэггүй."],
+ ["Өнөөдөр хуучин аргадаа зөрүүдлэн зууралдах хэрэггүй.","Өнөөдөр бухимдлаа бусдад гаргах хэрэггүй.","Өнөөдөр гэнэтийн өөрчлөлтөөс айж ухрах хэрэггүй.","Өнөөдөр гэртээ хаалттай суух өдөр биш.","Өнөөдөр өнгөрснөө эргэн дурсаж, гуньж суух хэрэггүй."],
+ ["Өнөөдөр эргэлзэж, хойшлуулах хэрэггүй.","Өнөөдөр уурандаа хэлсэн үгээрээ харилцаагаа эвдэх хэрэггүй.","Өнөөдөр бусадтай хүчээ үзэж, өрсөлдөх хэрэггүй.","Өнөөдөр хэт хурдалж, жижиг зүйлсийг орхигдуулах хэрэггүй.","Өнөөдөр хайр сэтгэлийн асуудлаар гэнэт шийдвэр гаргах хэрэггүй."]
+];
+const TB = [ // [бэлэг][тэнгэр]
+ ["Байр сууриа тууштай хамгаалбал хүмүүс таныг дагана.","Тайван байж, бат суурь тавьбал бүх зүйл аяндаа цэгцэрнэ.","Зорилгоо бичиж, өдөр бүр бага багаар ахивал хүрнэ.","Өөрчлөлтийн дунд ч үндсэн зарчмаа барьвал хохирохгүй.","Шийдвэрээ гаргаад, түүндээ тууштай байвал ялна."],
+ ["Уян хатан хандвал хамгийн хэцүү хүнтэй ч ойлголцоно.","Тайван байж, зөн совиндоо итгэвэл асуудлууд аяндаа зөв тийшээ эргэнэ.","Саадыг тулалгүй тойрч явбал зорьсондоо хүрнэ.","Хуучин гомдлоо тавьж явуулбал сэтгэл тань хөнгөрнө.","Уураа дарж, тайван ярилцвал асуудал шийдэгдэнэ."],
+ ["Хүссэн ажлаа өнөөдөр эхлүүлбэл эрч хүч тань дагана.","Гэр бүлтэйгээ дулаан орой өнгөрүүлбэл сэтгэл тань амарна.","Хүсэл тэмүүллээ бодит алхам болговол ирээдүй тань ойртоно.","Шинэ хүмүүстэй танилцаж, санаагаа хуваалцвал боломж нээгдэнэ.","Хүч чадлаа нэг зорилгод төвлөрүүлбэл гайхалтай үр дүн гарна."],
+ ["Ахмад хүндээ хүндэтгэл үзүүлбэл ерөөл хүртэнэ.","Муудалцсан хүнтэйгээ чимээгүйхэн эвлэрвэл сэтгэл тань уудам болно.","Багш, зөвлөгч хүнээсээ зөвлөгөө авбал зам тань тодорно.","Хол байгаа хүндээ залгаж мэнд мэдвэл сайн мэдээ сонсоно.","Эхний алхмыг хийж уучлал гуйвал харилцаа тань шинээр эхэлнэ."],
+ ["Шинэ ажлаа цагаан сэтгэлээр эхлүүлбэл бүтэмжтэй байна.","Өөрийгөө сайн хооллож, эрт унтвал маргааш хүч тэнхээтэй сэрнэ.","Хүслээ ариун сэтгэлээр шивнэвэл тэнгэр сонсоно.","Хол замд гарахаасаа өмнө ерөөл аваад гарвал зам тань цагаан байна.","Ууртай үедээ нэг аяга цай уугаад тайвширвал зөв шийдвэр гаргана."]
+];
+const RARE_TAILAL = "Өнөөдөр тэнгэрийн ивээл бүрэн таны талд байна. Удаан хүсэж байсан зүйлдээ зориг гарган алхаарай, цаг нь болжээ.";
+
+// Өнөөдрийн бэлгэ
+const COLOR=["шаргал хүрэн","мөнгөлөг цэнхэр","улаан","хөх","сүүн цагаан"];
+const DIR=["баруун","хойд","өмнө","зүүн","зүүн өмнө"];
+const TIME=["үд","орой","шөнө","өглөө эрт","үдээс хойш"];
+
+// ===== ХҮРД =====
+const H=112, strips=[0,1,2].map(i=>document.getElementById("r"+i));
+const symHTML=(r,k)=>`<div class="sym">${I[R[r][k][0]]}<span>${R[r][k][1]}</span></div>`;
+const rnd=n=>Math.floor(Math.random()*n);
+let cur=[rnd(5),rnd(5),rnd(5)];
+strips.forEach((s,i)=>s.innerHTML=symHTML(i,cur[i]));
+
+function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function load(){try{return JSON.parse(localStorage.getItem("tz-khurd")||"null")}catch(e){return null}}
+function save(v){try{localStorage.setItem("tz-khurd",JSON.stringify(v))}catch(e){}}
+
+function pick(){
+  if(Math.random()<0.025) return RARE.slice();
+  return [rnd(5),rnd(5),rnd(5)];
+}
+
+function spinTo(res){
+  return Promise.all(strips.map((s,i)=>new Promise(done=>{
+    const items=[cur[i]];
+    const n=18+i*10;
+    for(let k=0;k<n;k++) items.push(rnd(5));
+    // "бараг" мэдрэмж: эхний хоёр нь ховор хослол бол 3-р цонх Сүүг өнгөрөөд зогсоно
+    if(i===2 && res[0]===RARE[0] && res[1]===RARE[1] && res[2]!==RARE[2]) items.push(RARE[2]);
+    items.push(res[i]);
+    s.style.transition="none";
+    s.style.transform="translateY(0)";
+    s.innerHTML=items.map(k=>symHTML(i,k)).join("");
+    void s.offsetHeight;
+    const dur=1.6+i*0.8+(i===2&&res[0]===RARE[0]&&res[1]===RARE[1]?1.2:0);
+    s.style.transition=`transform ${dur}s cubic-bezier(.12,.75,.15,1)`;
+    s.style.transform=`translateY(-${(items.length-1)*H}px)`;
+    setTimeout(()=>{s.style.transition="none";s.innerHTML=symHTML(i,res[i]);s.style.transform="translateY(0)";done()},dur*1000+60);
+  }))).then(()=>{cur=res.slice()});
+}
+
+function build(res,v,name){
+  const [a,b,c]=res, rare=a===RARE[0]&&b===RARE[1]&&c===RARE[2];
+  const $=id=>document.getElementById(id);
+  $("rare").style.display=rare?"block":"none";
+  $("title").textContent="Өнөөдрийн бэлгэдэл: "+R[0][a][1]+" · "+R[1][b][1]+" · "+R[2][c][1];
+  $("greet").textContent=(name?name+", ":"")+"өвөг дээдэс тань өнөөдөр танд ийн захиж байна.";
+  $("h0").innerHTML="<small>Тэнгэр</small>"; $("h0").append(R[0][a][1]);
+  $("h1").innerHTML="<small>Сүлд</small>"; $("h1").append(R[1][b][1]);
+  $("h2").innerHTML="<small>Өвгөдийн бэлэг</small>"; $("h2").append(R[2][c][1]);
+  $("p0").textContent=T[a][v[0]];
+  $("p1").textContent=S[b][v[1]];
+  $("p2").textContent=B[c][v[2]];
+  $("say").textContent="“"+SAY[v[3]]+"”";
+  $("omen").innerHTML="";
+  [["Өнгө",COLOR[c]],["Зүг",DIR[c]],["Цаг",TIME[a]]].forEach(([k,val])=>{const sp=document.createElement("span");sp.textContent=k+": "+val;$("omen").append(sp)});
+  $("tailal").textContent=rare?RARE_TAILAL:TA[a][b]+" "+TB[c][a];
+  const m=$("msg"); m.classList.remove("show"); void m.offsetHeight; m.classList.add("show");
+  if(rare){$("machine").classList.add("win")}
+}
+
+const btn=document.getElementById("spin"), hint=document.getElementById("hint"), nameEl=document.getElementById("name");
+
+function lockForToday(){btn.disabled=true;btn.textContent="Маргааш дахин эргүүлнэ";hint.textContent="Өнөөдрийн бэлгэдэл тань доор байна"}
+
+function drops(){
+  const r=btn.getBoundingClientRect();
+  for(let k=0;k<14;k++){
+    const d=document.createElement("div");d.className="drop";
+    d.style.left=(r.left+r.width/2+(Math.random()*120-60))+"px";
+    d.style.top=(r.top)+"px";
+    d.style.setProperty("--dx",(Math.random()*80-40)+"px");
+    d.style.animationDelay=(k*0.05)+"s";
+    document.body.append(d); setTimeout(()=>d.remove(),1800);
+  }
+}
+
+btn.addEventListener("click",()=>{
+  if(btn.disabled) return;
+  btn.disabled=true; btn.textContent="Сүү өргөж байна…";
+  document.getElementById("machine").classList.remove("win");
+  drops();
+  const res=pick(), v=[rnd(3),rnd(3),rnd(3),rnd(SAY.length)], name=nameEl.value.trim();
+  setTimeout(()=>{btn.textContent="Тэнгэр хариулж байна…";spinTo(res).then(()=>{
+    build(res,v,name); save({d:today(),res,v,name}); lockForToday();
+    document.getElementById("msg").scrollIntoView({behavior:"smooth",block:"start"});
+  })},900);
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  try{localStorage.removeItem("tz-khurd")}catch(e){}
+  btn.disabled=false;btn.textContent="Сүү өргөөд эргүүлэх";hint.textContent="Өдөрт нэг удаа эргүүлнэ";
+  document.getElementById("msg").classList.remove("show");
+  document.getElementById("machine").classList.remove("win");
+});
+
+const saved=load();
+if(saved&&saved.d===today()){
+  cur=saved.res.slice(); strips.forEach((s,i)=>s.innerHTML=symHTML(i,cur[i]));
+  nameEl.value=saved.name||""; build(saved.res,saved.v,saved.name); lockForToday();
+}
+
+
+// ===== ТЭНГЭРИЙН БАГЦ: 30 хоногийн эрх, утасны дугаараар =====
+if(location.hash==="#demo") document.getElementById("reset").hidden=false;
+const ph=document.getElementById("ph"), payBtn=document.getElementById("payBtn"), openBtn=document.getElementById("openBtn");
+const box=document.getElementById("res"), conf=document.getElementById("confirm"), unl=document.getElementById("unl");
+const norm8=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=8?d.slice(-8):""};
+try{ph.value=localStorage.getItem("tz-phone")||""}catch(e){}
+const sync=()=>{payBtn.disabled=!norm8(ph.value)};
+ph.addEventListener("input",sync); sync();
+const remember=p=>{try{localStorage.setItem("tz-phone",p)}catch(e){}};
+const show=(cls,html)=>{box.className="box show "+cls;box.innerHTML=html};
+const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+"-р сарын "+d.getDate()};
+
+payBtn.addEventListener("click",()=>{
+  const p=norm8(ph.value); if(!p) return;
+  remember(p); document.getElementById("cPh").textContent=p;
+  document.getElementById("goPay").href=BYL_LINK;
+  conf.classList.add("show"); box.className="box";
+});
+document.getElementById("goPay").addEventListener("click",()=>{
+  const p=norm8(ph.value);
+  fetch("/api/access",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"intent",phone:p})}).catch(()=>{});
+});
+
+const ITEMS=[["Сахиусны бүтэн захиа","zahias.html","Одоо ба ирээдүйн захиас, хийх ба зайлсхийх зүйлс"],["2027 Гал хонин жилийн зурхай","zurhai2027.html","Таны жилийн ерөнхий төлөв"],["Фэн шуй","fengshui.html","Азтай зүг, өрөө бүрийн зөвлөгөө"],["Тоон зурхай","numerology.html","Амьдралын замын тоо"],["Хосын тохироо","compat.html","Хоёр хүний зохицол"],["Зүүдний тайлал","dreams.html","Зүүдээ сонгоод тайлуулах"],["Төрсөн өдрийн тайлал","birthday.html","Төрсөн өдрийн нууц"]];
+
+async function check(){
+  const p=norm8(ph.value);
+  if(!p){show("warn","Утасны дугаараа 8 оронтойгоор оруулна уу.");return}
+  remember(p); conf.classList.remove("show");
+  openBtn.disabled=true; openBtn.textContent="Шалгаж байна…";
+  try{
+    const r=await fetch("/api/access",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({phone:p})});
+    const j=await r.json();
+    if(!j.ok) show("warn",j.error||"Алдаа гарлаа, дахин оролдоно уу.");
+    else if(j.active){
+      show("ok","✓ Эрх тань нээлттэй · "+j.daysLeft+" хоног үлдсэн ("+fmtD(j.expires)+" хүртэл)");
+      try{localStorage.setItem("tz-access",JSON.stringify({exp:j.expires}))}catch(e){}
+      unl.innerHTML=ITEMS.map(([t,h,d])=>`<a href="${h}"><b>${t}</b><small>${d}</small></a>`).join("");
+      unl.classList.add("show");
+    } else if(j.everPaid){
+      unl.classList.remove("show");try{localStorage.setItem("tz-access",JSON.stringify({exp:0}))}catch(e){}
+      show("warn","Таны 30 хоногийн эрх "+fmtD(j.expires)+"-нд дууссан байна. Дахин 4,900₮ төлөөд сунгаарай.");
+    } else {
+      unl.classList.remove("show");
+      show("warn","Энэ дугаарт төлбөр олдсонгүй. Дөнгөж төлсөн бол 1 минут хүлээгээд дахин дарна уу. Byl дээр өөр дугаар бичсэн бол тэр дугаараа оруулж үзээрэй. Асуудал гарвал Тэнгэрийн зурлага пэйж рүү төлбөрийн баримтаа илгээгээрэй.");
+    }
+  }catch(e){show("warn","Холболт тасарлаа, дахин оролдоно уу.")}
+  openBtn.disabled=false; openBtn.textContent="Багцаа нээх";
+}
+openBtn.addEventListener("click",check);
+if(norm8(ph.value)){try{const a=JSON.parse(localStorage.getItem("tz-access")||"null");if(a&&a.exp&&new Date(a.exp)>new Date())check()}catch(e){}}
+
+// одод
+const st=document.getElementById("stars");
+function stars(){const W=innerWidth,Hh=innerHeight;let s="";for(let k=0;k<70;k++){s+=`<circle cx="${Math.random()*W}" cy="${Math.random()*Hh}" r="${(Math.random()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`}st.setAttribute("viewBox",`0 0 ${W} ${Hh}`);st.innerHTML=s}
+stars(); addEventListener("resize",stars);
+}
+</script>
+</body>
+</html>

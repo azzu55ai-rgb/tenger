@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Тэнгэрийн зурлага · Админ</title>
+<style>
+:root{--ink:#f1ead8;--soft:#b9b3c9;--bg:#0d1433;--card:#161f48;--line:#2c3566;--gold:#e2c27a;--g:#3fbf95;--r:#e8796b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px;color:var(--gold)}
+input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:16px system-ui;background:#0a1029;color:var(--ink)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--gold);color:#1a1430;min-height:44px}
+button.l{background:#26305e;color:var(--ink)}button.r{background:#3a2030;color:#ffb3a8}button.g{background:var(--g);color:#06261b}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.st{background:var(--card);border-radius:14px;padding:10px;text-align:center}.st b{display:block;font-size:20px;color:var(--gold)}.st small{color:var(--soft);font-size:12px}
+.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tabs button{background:#1c2654;color:var(--soft);font-size:14px;padding:8px 12px;min-height:40px}.tabs button.on{background:var(--gold);color:#1a1430}
+.o{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.o .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft)}
+.ph{font-size:18px;font-weight:800;color:var(--ink);text-decoration:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:#123d33;color:#7fe0bd;margin-top:6px}
+.tag.w{background:#4a3a12;color:#ffd77a}.tag.n{background:#4a1f1f;color:#ffb3a8}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.form{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;display:none}.form.show{display:block}
+.form label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--soft)}
+.msg{font-size:13px;color:var(--soft);margin-top:6px}
+.hint{background:#1c2654;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
+.hint button{padding:6px 10px;min-height:36px;font-size:13px;margin:4px 4px 0 0}
+pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--card);padding:10px;border-radius:12px}
+</style></head><body><div class="wrap">
+<h1>✦ Тэнгэрийн багц · Админ</h1>
+
+<div id="login">
+  <input id="pw" type="password" placeholder="Админ нууц үг" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="row"><button onclick="login()">Нэвтрэх</button></div><div class="msg" id="lm"></div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="stats">
+    <div class="st"><b id="sM">0₮</b><small>Энэ сарын орлого</small></div>
+    <div class="st"><b id="sA">0</b><small>Идэвхтэй эрх</small></div>
+    <div class="st"><b id="sE">0</b><small>7 хоногт дуусах</small></div>
+  </div>
+  <input id="f" placeholder="🔍 Утас эсвэл checkout дугаараар хайх" inputmode="search" oninput="draw()">
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="all">Бүгд</button>
+    <button data-t="nophone">⚠️ Утасгүй <span id="cN"></span></button>
+    <button data-t="soon">Удахгүй дуусах</button>
+    <button data-t="active">Идэвхтэй</button>
+  </div>
+  <div class="row"><button class="g" onclick="edit()">+ Гараар нэмэх</button><button class="l" onclick="load()">↻ Шинэчлэх</button><button class="l" onclick="events()">Byl мэдэгдлүүд</button></div>
+
+  <div class="form" id="form">
+    <b id="fT">Төлбөр нэмэх</b>
+    <label>Checkout дугаар (баримтаас, байхгүй бол хоосон)</label>
+    <div class="row" style="margin:0;flex-wrap:nowrap"><input id="eId" placeholder="ж: 136663"><button class="l" onclick="verify()">Byl-ээс шалгах</button></div><div class="msg" id="vm"></div>
+    <label>Утасны дугаар</label><input id="ePh" inputmode="numeric" placeholder="99xxxxxx">
+    <label>Хэдэн хоног</label><input id="eDa" inputmode="numeric" value="30">
+    <label>Дүн (₮)</label><input id="eAm" inputmode="numeric" placeholder="4900">
+    <label>Тэмдэглэл</label><input id="eNo" placeholder="ж: QPay QR-аар шууд төлсөн">
+    <div class="row"><button class="g" onclick="save()">Хадгалах</button><button class="l" onclick="$('#form').classList.remove('show')">Болих</button></div>
+  </div>
+
+  <div id="list"></div><pre id="ev" style="display:none"></pre>
+</div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);let PW='',D={orders:[],people:[],intents:[]},TAB='all';
+try{PW=localStorage.getItem('tz_admin')||''}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US')+'₮';
+const when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('mn-MN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const day=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('mn-MN',{month:'2-digit',day:'2-digit'})};
+async function api(method,body){const r=await fetch('/api/admin',{method,headers:{'x-admin-pass':PW,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401||r.status===503)throw new Error(j.error||'auth');return j}
+window.login=async()=>{PW=$('#pw').value.trim();try{await load();try{localStorage.setItem('tz_admin',PW)}catch(e){}}catch(e){$('#lm').textContent=e.message==='auth'?'Нууц үг буруу байна':e.message}};
+async function load(){D=await api('GET');$('#login').style.display='none';$('#app').style.display='block';draw()}
+window.load=load;
+const person=p=>D.people.find(x=>x.phone===p);
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+
+// Дугааргүй төлбөрийн ойролцоо (±40 мин) сайтад дугаар оруулсан хүмүүс
+const near=o=>{const t=new Date(o.paid_at).getTime();return [...new Set(D.intents.filter(i=>Math.abs(new Date(i.at).getTime()-t)<40*60e3).map(i=>i.phone))]};
+
+function draw(){
+  const q=$('#f').value.trim(),os=D.orders,now=new Date();
+  $('#sM').textContent=fmt(os.filter(o=>{const d=new Date(o.paid_at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).reduce((a,o)=>a+(Number(o.amount)||0),0));
+  $('#sA').textContent=D.people.filter(p=>p.active).length;
+  const soon=D.people.filter(p=>p.active&&p.daysLeft<=7);$('#sE').textContent=soon.length;
+  const nop=os.filter(o=>!o.phone);$('#cN').textContent=nop.length?'('+nop.length+')':'';
+  let L=os;
+  if(TAB==='nophone')L=nop;
+  if(TAB==='soon')L=os.filter(o=>soon.some(p=>p.phone===o.phone));
+  if(TAB==='active')L=os.filter(o=>person(o.phone)?.active);
+  if(TAB!=='all'){const seen=new Set();L=L.filter(o=>!o.phone||!seen.has(o.phone)&&seen.add(o.phone))}
+  if(q)L=L.filter(o=>[o.id,o.phone,o.note].join(' ').includes(q));
+  $('#list').innerHTML=L.length?L.map(o=>{
+    const p=person(o.phone);
+    let tag='';
+    if(!o.phone){const n=near(o);tag='<span class="tag n">⚠️ Утасгүй төлбөр — дугаар холбоно уу</span>'+(n.length?`<div class="hint">Тэр үед сайтад дугаар оруулсан: ${n.map(x=>`<button class="l" onclick="attach('${esc(o.id)}','${x}')">${x} холбох</button>`).join('')}</div>`:'')}
+    else if(p?.active)tag=`<span class="tag${p.daysLeft<=7?' w':''}">✓ Идэвхтэй · ${p.daysLeft} хоног үлдсэн (${day(p.expires)} хүртэл)</span>`;
+    else tag='<span class="tag n">Эрх дууссан</span>';
+    const opens=(o.opens||[]).length;
+    return `<div class="o"><div class="top"><span>${when(o.paid_at)} · #${esc(o.id)} · ${esc(o.source||'')} · ${o.days||30} хоног</span><b style="color:var(--gold)">${fmt(o.amount)}</b></div>
+      ${o.phone?`<a class="ph" href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>`:'<span class="ph" style="color:var(--soft)">Утасгүй</span>'}
+      <div>${tag}</div>${opens?`<div class="msg">Багцаа ${opens} удаа нээсэн</div>`:''}${o.note?`<div class="msg">📝 ${esc(o.note)}</div>`:''}
+      <div class="row">${o.phone?`<button class="g" onclick="ext('${esc(o.phone)}')">+30 хоног</button><button class="l" onclick="copyMsg('${esc(o.phone)}',this)">Мессеж хуулах</button>`:''}<button class="l" onclick="edit('${esc(o.id)}')">Засах</button><button class="r" onclick="del('${esc(o.id)}')">Устгах</button></div></div>`}).join(''):'<p class="msg">Энд одоогоор юу ч алга. Төлбөр ормогц автоматаар гарч ирнэ.</p>';
+}
+window.draw=draw;
+window.attach=async(id,phone)=>{const o=D.orders.find(x=>x.id===id);await api('POST',{action:'save',id,phone,days:o.days,amount:o.amount,note:o.note});load()};
+window.ext=async phone=>{if(!confirm(phone+' дугаарт 30 хоног нэмэх үү?'))return;await api('POST',{action:'extend',phone,days:30});load()};
+window.copyMsg=async(phone,btn)=>{const p=person(phone);const t=`Сайн байна уу! Таны Тэнгэрийн багц нээгдлээ 🙏 ${p?.expires?day(p.expires)+' хүртэл ':''}хүчинтэй.\n${location.origin}/#bagts хаягаар орж ${phone} дугаараа оруулаад нээгээрэй.`;
+  try{await navigator.clipboard.writeText(t);btn.textContent='✓ Хуулагдлаа'}catch(e){prompt('Хуулж аваарай:',t)}};
+window.edit=id=>{const o=D.orders.find(x=>x.id===id)||{};$('#fT').textContent=id?'Төлбөр засах':'Төлбөр нэмэх';
+  $('#eId').value=o.id||'';$('#eId').disabled=!!id;$('#ePh').value=o.phone||'';$('#eDa').value=o.days||30;$('#eAm').value=o.amount??'';$('#eNo').value=o.note||'';$('#vm').textContent='';
+  $('#form').classList.add('show');$('#form').scrollIntoView({behavior:'smooth'})};
+window.verify=async()=>{const id=$('#eId').value.trim();if(!id)return;$('#vm').textContent='Шалгаж байна…';const r=await api('POST',{action:'verify',id});const b=r.byl||{};
+  $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone};
+window.save=async()=>{const r=await api('POST',{action:'save',id:$('#eId').value.trim(),phone:$('#ePh').value,days:$('#eDa').value,amount:$('#eAm').value,note:$('#eNo').value});
+  if(r.ok){$('#form').classList.remove('show');load()}else alert(r.error||'Алдаа')};
+window.del=async id=>{if(!confirm('#'+id+' төлбөрийг устгах уу? Эрх нь буурна.'))return;await api('POST',{action:'delete',id});load()};
+window.events=async()=>{const r=await api('POST',{action:'events'});const e=$('#ev');e.style.display='block';e.textContent=(r.events||[]).reverse().join('\n\n────────\n\n')||'Мэдэгдэл ирээгүй байна'};
+if(PW)load().catch(()=>{});
+}
+</script></body></html>

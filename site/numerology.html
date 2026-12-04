@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тэнгэрийн зурлага · Нумерологи</title>
+<meta name="theme-color" content="#2A1424">
+<style>
+:root{--night:#2A1424;--night2:#3A1A31;--ink:#F6EAE4;--mute:#C3A3B0;--gold:#E8B86A;--line:#5A2F4A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,.serif{font-family:Lora,Georgia,serif;font-weight:400}
+.wrap{max-width:460px;margin:0 auto;padding:22px 22px 60px;position:relative;z-index:1}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.brand{font-size:15px;letter-spacing:.32em;text-transform:uppercase;font-family:Lora,Georgia,serif;color:var(--ink);text-decoration:none}
+.pill{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-size:38px;line-height:1.06;margin:0 0 14px;letter-spacing:-.015em}
+h1 i{font-style:italic}
+.lead{color:var(--mute);font-size:15px;margin:0 0 26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+.pair>div{padding:18px 0}
+.pair>div+div{border-left:1px solid var(--line);padding-left:16px}
+.pair>div:first-child{padding-right:16px}
+.lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+select{width:100%;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:18px;font-family:Lora,Georgia,serif;-webkit-appearance:none;appearance:none;border-radius:0;margin-bottom:12px}
+select:focus{outline:none;border-color:var(--ink)}
+option{background:var(--night)}
+.note{font-size:12px;color:var(--mute);margin:0 0 24px}
+.btn{display:block;width:100%;background:var(--ink);color:var(--night);border:0;padding:18px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.hide{display:none}
+.fade{animation:f .5s ease}@keyframes f{from{opacity:0}to{opacity:1}}
+.score{text-align:center;padding:26px 0 6px}
+.score .num{font-family:Lora,Georgia,serif;font-size:96px;line-height:1}
+.score .num small{font-size:28px;color:var(--mute)}
+.score .v{font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);font-size:20px;margin-top:6px}
+.who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:22px 0;text-align:center}
+.who>div{flex:1}
+.who b{display:block;font-family:Lora,Georgia,serif;font-weight:400;font-size:19px}
+.who span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.who .x{flex:0 0 30px;color:var(--gold);font-family:Lora,Georgia,serif;font-style:italic}
+.row{border-bottom:1px solid var(--line);padding:18px 0}
+.row .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.row .h span:first-child{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.row .h span:last-child{font-family:Lora,Georgia,serif;font-size:20px}
+.row .r{font-family:Lora,Georgia,serif;font-size:17px;margin-bottom:4px}
+.row p{margin:0;color:var(--ink);font-size:15px}
+.tr{height:1px;background:var(--line);margin:10px 0 2px;position:relative}
+.tr i{display:block;height:1px;background:var(--ink);position:relative}
+.tr i:after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.lock{border:1px solid var(--line);padding:22px 18px;margin-top:22px;text-align:center}
+.lock h2{font-size:24px;margin:0 0 8px}
+.lock p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lock input{width:100%;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font-size:17px;padding:10px;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-family:"Courier New",monospace;margin-bottom:6px}
+.lock input:focus{outline:none}
+.err{color:#D98A6A;font-size:13px;min-height:18px;margin-bottom:8px}
+.blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.6}
+.adv{border-top:1px solid var(--line);padding:20px 0}
+.adv h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400;margin:0 0 10px}
+.adv ul{margin:0;padding:0;list-style:none}.adv li{padding-left:20px;position:relative;margin:7px 0}.adv li:before{content:"—";position:absolute;left:0;color:var(--mute)}
+.foot{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:40px}
+
+.inrow{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+.big3{font-family:Lora,Georgia,serif;font-size:110px;line-height:1;text-align:center}
+.cal12{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
+.cal12 div{background:var(--night);padding:10px 2px;text-align:center;font-size:11px;color:var(--mute)}
+.cal12 div b{display:block;font-family:Lora,Georgia,serif;font-weight:400;font-size:15px;color:var(--ink)}
+.cal12 div.g{background:#4A2238}.cal12 div.g b{color:var(--gold)}
+.cal12 div.r b{color:#B97B66}
+.seg{display:flex;border:1px solid var(--line);margin-bottom:12px}.seg button{flex:1;background:none;border:0;color:var(--mute);padding:11px;font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.seg button.on{background:var(--ink);color:var(--night)}
+</style>
+
+<style id="theme">@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}html{background:#3B1A33!important;min-height:100%}body{min-height:100vh;background:linear-gradient(170deg,#2A1424 0%,#3B1A33 55%,#4A1F3A 100%) fixed!important}body{font-family:Lora,Georgia,serif!important}#sky{opacity:.7!important}</style>
+<style>
+.stp{min-height:72vh;display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.prog button{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;padding:4px 6px 4px 0;cursor:pointer}
+.prog .bar{flex:1;height:3px;background:rgba(246,234,228,.12)}.prog .bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.prog small{font-size:12px;letter-spacing:.12em;color:var(--mute);min-width:38px;text-align:right}
+.stp h1{font-size:30px;margin-bottom:8px;text-align:center}
+.stp .lead{text-align:center}
+.opts{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.opt{background:rgba(246,234,228,.05);border:1px solid var(--line);color:var(--ink);padding:15px 16px;font-family:inherit;font-size:16px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;border-radius:14px}
+.opt.on{border-color:var(--gold);background:rgba(232,184,106,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:20px 0}
+.chips .opt{border-radius:999px;padding:11px 16px;font-size:15px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:20px 0}
+.trio select{width:100%}
+.guide{display:flex;gap:10px;align-items:flex-start;margin:10px 0 16px}
+.guide .av{flex:0 0 42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F0C67A,#8E6A3E);display:grid;place-items:center;font-size:20px}
+.guide .bb{background:#F6EAE4;color:#2A1424;padding:11px 14px;border-radius:4px 16px 16px 16px;font-size:14.5px;line-height:1.45}
+.guide .bb b.n{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8E6A3E;margin-bottom:2px}
+.chart{width:100%;max-width:300px;margin:6px auto;display:block}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:10px 0}
+.signs div{padding:8px 2px}.signs b{display:block;font-family:Georgia,serif;font-weight:400;font-size:17px;color:var(--gold)}.signs span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.palms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0}
+.palms .opt{flex-direction:column;padding:10px 6px;text-align:center;font-size:13px;gap:6px}
+.palms svg{width:100%;height:auto}
+.load{position:relative;width:170px;height:170px;margin:18px auto}
+.load svg{width:100%;height:100%;transform:rotate(-90deg)}
+.load b{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:40px;font-weight:400}
+.chk{list-style:none;padding:0;margin:14px 0}.chk li{padding:7px 0 7px 30px;position:relative;color:var(--mute);transition:color .3s}
+.chk li:before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line)}
+.chk li.ok{color:var(--ink)}.chk li.ok:before{background:var(--gold);border-color:var(--gold)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin:18px 0}
+.bars .l{font-size:13px;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:6px;border-radius:3px;background:rgba(246,234,228,.12)}
+.lk{filter:blur(3px);opacity:.6}
+.trust{font-size:12.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+</style><!--FUNNEL--><script src="/bagts.js"></script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+<header><a class="brand" href="index.html">Тэнгэрийн зурлага</a><div class="pill">№ 04</div></header>
+<section id="form" class="fade">
+<p class="kicker">Нумерологи</p>
+<h1>Таны <i>амьдралын замын</i> тоо</h1>
+<p class="lead">Төрсөн он сар өдрийн тоонууд таны мөн чанар, авьяас, хайр дурлал, мөнгө, 2027 оны хувийн жилийг илэрхийлдэг.</p>
+<div class="inrow"><div><div class="lbl">Өдөр</div><select id="d"></select></div><div><div class="lbl">Сар</div><select id="m"></select></div><div><div class="lbl">Он</div><select id="y"></select></div></div>
+<button class="btn" id="go" style="margin-top:14px">Тооцоолох</button>
+</section>
+
+<section id="out" class="hide"></section>
+<p class="foot">© 2026 Тэнгэрийн зурлага</p>
+</div>
+<script>
+const SALT="zurlaga-num::",PAY_URL="/#bagts",PAY_HASH="11d23a0f68447cf56dd661751172627417ae4894ac065887716112a9ff1370dd",LKEY="zurlaga_num",PRICE="4,900";
+const $=s=>document.getElementById(s);
+let unlocked=!!window.TZ_ACTIVE;try{unlocked=unlocked||localStorage.getItem(LKEY)==="1"}catch(e){}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F6EAE4;color:#2A1424;padding:10px 16px;font-size:13px;z-index:9";document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+function lockBox(desc){return unlocked?"":`<div class="lock" id="lock"><h2>Бүрэн тайлал</h2><p>${desc}</p><a class="btn" href="${PAY_URL}" style="text-decoration:none;margin-bottom:14px">Тэнгэрийн багц · ${PRICE}₮</a><p style="margin:0;font-size:12px">QPay, SocialPay, банкны апп. Төлсний дараа тайлал автоматаар нээгдэнэ.</p></div>`}
+function saveLast(a){try{localStorage.setItem(LKEY+"_last",JSON.stringify(a))}catch(e){}}
+const sec=(h,body)=>`<div class="adv"><h3>${h}</h3>${body}</div>`;
+const sub=(h,p)=>`<p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">${h}.</b> ${p}</p>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function afterLoad(){(async()=>{const u=new URLSearchParams(location.search).get("u");if(u&&await sha(SALT+"PAY:"+u)===PAY_HASH){unlocked=true;try{localStorage.setItem(LKEY,"1")}catch(e){}history.replaceState(null,"",location.pathname);toast("Төлбөр баталгаажлаа — тайлал нээгдлээ");try{const l=JSON.parse(localStorage.getItem(LKEY+"_last"));if(l)show(...l)}catch(e){}}})()}
+// shared zurhai data
+const ANI=["Хулгана","Үхэр","Бар","Туулай","Луу","Могой","Морь","Хонь","Бич","Тахиа","Нохой","Гахай"];
+const EL=["Төмөр","Ус","Мод","Гал","Шороо"];
+const ELADJ={"Мод":"Модон","Гал":"Гал","Шороо":"Шороон","Төмөр":"Төмөр","Ус":"Усан"};
+const GEN={"Мод":"Гал","Гал":"Шороо","Шороо":"Төмөр","Төмөр":"Ус","Ус":"Мод"};
+const CTRL={"Мод":"Шороо","Шороо":"Ус","Ус":"Гал","Гал":"Төмөр","Төмөр":"Мод"};
+const MNAME=["","Нэгэн цагаан","Хоёр хар","Гурван хөх","Дөрвөн ногоон","Таван шар","Зургаан цагаан","Долоон улаан","Найман цагаан","Есөн улаан"];
+const MEL=["","Төмөр","Ус","Ус","Мод","Шороо","Төмөр","Гал","Төмөр","Гал"];
+const ECOL={"Мод":"Ногоон","Гал":"Улаан, ягаан","Шороо":"Шар, бор","Төмөр":"Цагаан, алтлаг","Ус":"Хар, гүн хөх"};
+function info(y){const el=EL[Math.floor((y%10)/2)];const ai=((y-4)%12+12)%12;let m=7-(((y-1984)%9)+9)%9;if(m<1)m+=9;return{y,el,a:ANI[ai],ai,m,mel:MEL[m]}}
+const days=[...Array(31)].map((_,i)=>i+1),mons=["1-р сар","2-р сар","3-р сар","4-р сар","5-р сар","6-р сар","7-р сар","8-р сар","9-р сар","10-р сар","11-р сар","12-р сар"];
+$("d").innerHTML=days.map(d=>`<option ${d===15?"selected":""}>${d}</option>`).join("");
+$("m").innerHTML=mons.map((m,i)=>`<option value="${i+1}" ${i===5?"selected":""}>${m}</option>`).join("");
+const ys=[];for(let y=2010;y>=1945;y--)ys.push(y);$("y").innerHTML=ys.map(y=>`<option ${y===1993?"selected":""}>${y}</option>`).join("");
+$("go").onclick=()=>show(+$("d").value,+$("m").value,+$("y").value);
+const sum=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
+function red(n,keep){while(n>9&&!(keep&&[11,22,33].includes(n)))n=sum(n);return n}
+function lifePath(d,m,y){return red(red(d,1)+red(m,1)+red(y,1),true)}
+const LP={
+1:{t:"Удирдагч",k:"Бие даасан, зоригтой, санаачлагатай",c:"Та шинэ зүйл эхлүүлж, бусдыг хөтлөхөөр төрсөн хүн. Өөрийн гэсэн замаар явах хүсэл тань хүчтэй, хэн нэгний сүүдэрт байхыг тэвчдэггүй. Шийдвэр гаргах хурдан, зорилгодоо тууштай.",s:["Санаачлага, манлайлал","Шийдэмгий, зоригтой","Шинийг санаачлагч"],w:["Хэт бие даах, тусламж хүсэхгүй байх","Тэвчээр дутах","Бусдын санааг сонсохгүй байх"],l:"Хайранд та тэргүүлэгч. Өөрийг тань хүндэлж, эрх чөлөөг тань хязгаарлахгүй хань хэрэгтэй.",j:"Өөрийн бизнес, менежмент, шинэ төсөл, бие даасан мэргэжил.",mo:"Мөнгө олох чадвар сайн, гэхдээ эрсдэл хэт их хүлээх хандлагатай.",cmp:[3,5,6]},
+2:{t:"Эвлүүлэгч",k:"Мэдрэмжтэй, дипломат, хамтрагч",c:"Та хүмүүсийн хоорондын гүүр. Бусдын мэдрэмжийг хамгийн түрүүнд анзаарч, эв найрамдлыг эрхэмлэдэг. Ганцаараа биш, хамтдаа ажиллахад таны хүч бүрэн гардаг.",s:["Эмпати, зөн совин","Эвлүүлэх, зуучлах чадвар","Тэвчээр, үнэнч байдал"],w:["Хэт мэдрэг, гомдомтгой","«Үгүй» гэж хэлж чадахгүй","Өөрийгөө дутуу үнэлэх"],l:"Хайранд та зөөлөн, халамжтай, үнэнч. Таныг үнэлж, сэтгэлээ нээлттэй хэлдэг хань танд тохирно.",j:"Сэтгэл зүй, сургалт, хүний нөөц, дизайн, хамтын ажиллагаа шаардсан бүх ажил.",mo:"Санхүүд болгоомжтой, хадгаламж сайн. Түншлэлээр илүү их олно.",cmp:[4,6,8]},
+3:{t:"Бүтээгч",k:"Уран бүтээлч, хөгжилтэй, илэрхийлэгч",c:"Та өөрийгөө илэрхийлэхээр төрсөн. Үг, дуу, зураг, инээд — бүх зүйлээр бусдад гэрэл түгээдэг. Хүмүүс таны эрч хүчинд татагддаг.",s:["Уран сэтгэмж","Харилцааны авьяас","Өөдрөг байдал"],w:["Анхаарал сарних","Эхлүүлсэн зүйлээ дуусгахгүй","Мөнгийг хялбар зарах"],l:"Хайранд та романтик, хөгжилтэй. Уйтгартай харилцаанд удаан тэсэхгүй.",j:"Контент, урлаг, маркетинг, хэвлэл мэдээлэл, сургалт, борлуулалт.",mo:"Мөнгө орж ирэх нь амархан ч гарах нь ч амархан. Төсөв хэрэгтэй.",cmp:[1,5,9]},
+4:{t:"Барилгачин",k:"Найдвартай, дэг журамтай, хөдөлмөрч",c:"Та бат суурь тавьдаг хүн. Төлөвлөгөө, систем, тууштай хөдөлмөрөөр том зүйлийг алхам алхмаар бүтээдэг. Бусад нь таныг хамгийн найдвартай хүн гэж хардаг.",s:["Тууштай, ажилсаг","Нягт нямбай","Найдвартай"],w:["Өөрчлөлтөд хэцүү","Хэт хатуу","Амрахаа мартах"],l:"Хайранд та үнэнч, тогтвортой. Гэр бүл бол таны хамгийн том үнэт зүйл.",j:"Санхүү, инженер, барилга, менежмент, хууль, систем шаардсан ажил.",mo:"Санхүүгийн хувьд хамгийн тогтвортой тоо. Удаан боловч найдвартай баяжина.",cmp:[2,6,8]},
+5:{t:"Аялагч",k:"Чөлөөт, адал явдалд дуртай, уян хатан",c:"Та өөрчлөлт, шинэ туршлагаар амьсгалдаг. Нэг газар, нэг хэвшилд удаан тогтвол уйдна. Хурдан дасан зохицож, хаана ч найз олдог.",s:["Уян хатан, сониуч","Харилцааны чадвар","Зоригтой туршигч"],w:["Тогтворгүй байдал","Тэвчээргүй","Хэт олон юм зэрэг хийх"],l:"Хайранд та хүсэл тэмүүлэлтэй ч эрх чөлөөгөө хайрладаг. Аялал, адал явдал хуваалцах хань танд тохирно.",j:"Аялал, худалдаа, хэвлэл мэдээлэл, борлуулалт, чөлөөт мэргэжил.",mo:"Орлого хэлбэлзэлтэй. Олон эх үүсвэртэй байх нь танд хамгийн тохиромжтой.",cmp:[1,3,7]},
+6:{t:"Халамжлагч",k:"Хариуцлагатай, хайраар дүүрэн, гэр бүлч",c:"Та бусдыг халамжлахаар төрсөн. Гэр бүл, ойр дотны хүмүүс таны амьдралын төв. Таны дэргэд хүмүүс аюулгүй, хайрлагдсан мэт мэдэрдэг.",s:["Халамж, хайр","Хариуцлага","Гоо сайхны мэдрэмж"],w:["Бусдын төлөө өөрийгөө мартах","Хэт хянах","Төгс байдал шаардах"],l:"Хайранд та хамгийн үнэнч, өгөөмөр. Гэр бүл бүтээх хүсэлтэй хань танд тохирно.",j:"Эрүүл мэнд, боловсрол, дизайн, хоол, гоо сайхан, нийгмийн ажил.",mo:"Гэр бүлдээ зарцуулах дуртай. Урт хугацааны хуримтлал танд амар амгалан өгнө.",cmp:[2,4,9]},
+7:{t:"Мэргэн",k:"Гүн бодолтой, зөн совинтой, судлаач",c:"Та амьдралын гүн утгыг эрэлхийлдэг. Гадаргуу дээрх зүйлд сэтгэл ханадаггүй, юмны учир шалтгааныг ойлгохыг хүсдэг. Ганцаардал танд эрч хүч өгдөг.",s:["Гүн сэтгэлгээ","Зөн совин","Шинжээч оюун"],w:["Хүмүүсээс хөндийрөх","Хэт их бодох","Итгэл олоход удаан"],l:"Хайранд та сэтгэлээ амархан нээдэггүй ч нээсэн бол гүн. Оюуны хувьд ойр хань хэрэгтэй.",j:"Судалгаа, шинжлэх ухаан, технологи, сэтгэл зүй, бичих, сүнслэг чиглэл.",mo:"Мөнгөнөөс илүү утга учрыг эрэлхийлдэг. Мэргэшсэн мэдлэгээрээ сайн олно.",cmp:[4,5,9]},
+8:{t:"Эзэн",k:"Хүчирхэг, зорилготой, бизнесийн оюунтай",c:"Та эрх мэдэл, амжилт, материаллаг баялгийн тоо. Том зорилго тавьж, түүндээ хүрэх зохион байгуулалтын авьяастай. Хүмүүс таныг байгалийн удирдагч гэж хүлээн зөвшөөрдөг.",s:["Бизнесийн мэдрэмж","Зохион байгуулалт","Тэсвэр хатуужил"],w:["Ажилдаа хэт автах","Хяналт тавих хүсэл","Мэдрэмжээ нуух"],l:"Хайранд та хамгаалагч, өгөөмөр. Өөрийн гэсэн хүчтэй, бие даасан хань танд тохирно.",j:"Бизнес, санхүү, хөрөнгө оруулалт, удирдлага, үл хөдлөх хөрөнгө.",mo:"Баялаг бүтээх хамгийн хүчтэй тоо. Том орлого, том эрсдэл хоёулаа танд ирнэ.",cmp:[2,4,6]},
+9:{t:"Хүмүүнлэгч",k:"Өгөөмөр, мэргэн, том сэтгэлтэй",c:"Та дэлхийг илүү сайхан болгохоор төрсөн. Бусдын зовлонг өөрийнх шигээ мэдэрч, туслах хүсэл тань хүчтэй. Амьдралын олон туршлагаас мэргэн ухаан хуримтлуулдаг.",s:["Энэрэл, өгөөмөр байдал","Өргөн ухаалаг хараа","Урам зориг өгөх чадвар"],w:["Өнгөрсөнд зууралдах","Өөрийгөө золиослох","Хэт идеалист байх"],l:"Хайранд та өгөөмөр, ойлгомжтой. Ижил үнэт зүйлтэй хань танд тохирно.",j:"Боловсрол, нийгмийн ажил, урлаг, эрүүл мэнд, олон улсын байгууллага.",mo:"Мөнгө таны зорилго биш ч бусдад туслахын тулд олно. Өгөөмөр байдалдаа хязгаар тогтоо.",cmp:[3,6,7]},
+11:{t:"Гэгээрүүлэгч",k:"Мастер тоо · зөн совин, урам зориг",c:"11 бол мастер тоо. Та бусдыг гэгээрүүлж, урам зориг өгөх онцгой зөн совинтой. Мэдрэмж тань маш хурц тул хааяа дарамт мэдрэгдэнэ. Энэ тоо 2-ын бүх чанарыг илүү хүчтэйгээр агуулдаг.",s:["Онцгой зөн совин","Урам зориг өгөх","Сүнслэг гүн"],w:["Сэтгэлийн түгшүүр","Хэт мэдрэг","Өөртөө эргэлзэх"],l:"Хайранд та сүнсний түвшний холбоо хайдаг. Таныг ойлгож, тайвшруулдаг хань хэрэгтэй.",j:"Сургалт, коучинг, урлаг, сүнслэг чиглэл, сэтгэл зүй.",mo:"Хүсэл зорилгоо дагах тусам мөнгө араас нь ирдэг.",cmp:[2,4,6]},
+22:{t:"Их бүтээгч",k:"Мастер тоо · мөрөөдлөө бодит болгогч",c:"22 бол хамгийн хүчтэй мастер тоо. Та том мөрөөдлийг бодит, хэмжигдэхүйц зүйл болгох чадвартай. 4-ийн тууштай байдал, 11-ийн алсын хараа хоёулаа танд бий.",s:["Алсын хараа ба практик","Том зохион байгуулалт","Тэсвэр"],w:["Өөртөө хэт их дарамт","Төгс байдал","Ядаргаа"],l:"Хайранд та найдвартай түшиг. Таны том зорилгыг дэмждэг хань хэрэгтэй.",j:"Бизнес, архитектур, том төсөл, улс төр, байгууллага бүтээх.",mo:"Том хэмжээний баялаг бүтээх боломжтой тоо.",cmp:[4,6,8]},
+33:{t:"Их багш",k:"Мастер тоо · хайр, халамж, үйлчлэл",c:"33 бол ховор мастер тоо. Та бусдад хайр, халамж, мэдлэг түгээхээр ирсэн. 6-ийн халамжийг хүн төрөлхтний хэмжээнд илэрхийлдэг.",s:["Хязгааргүй энэрэл","Багшлах авьяас","Эдгээх энерги"],w:["Өөрийгөө мартах","Бусдын ачааг үүрэх","Хэт хариуцлага"],l:"Хайранд та бүхнээ зориулдаг. Харилцан халамжлах хань хэрэгтэй.",j:"Боловсрол, эрүүл мэнд, урлаг, сэтгэл зүй, сайн дурын ажил.",mo:"Мөнгийг бусдад туслах хэрэгсэл гэж хардаг.",cmp:[6,9,3]}};
+const PY={1:"Шинэ эхлэлийн жил. 9 жилийн шинэ мөчлөг эхэлж байна — шинэ ажил, төсөл, зорилго тавих хамгийн тохиромжтой үе.",2:"Тэвчээр, хамтын ажиллагааны жил. Яаралгүй, харилцаагаа бэхжүүлж, түншлэл бий болгоорой.",3:"Өөрийгөө илэрхийлэх, нийгмийн харилцааны жил. Бүтээлч ажил, танил тал, баяр хөөр ихтэй.",4:"Суурь тавих, шаргуу хөдөлмөрийн жил. Систем, дадал, санхүүгийн төлөвлөгөөгөө бэхжүүл.",5:"Өөрчлөлт, эрх чөлөөний жил. Аялал, шилжилт, гэнэтийн боломжид нээлттэй бай.",6:"Гэр бүл, хариуцлага, хайрын жил. Гэр орон, ойр дотныхондоо анхаарах, гэрлэх, гэр авах жил.",7:"Дотоод эрэл, суралцахуйн жил. Амарч, эргэцүүлэн бодож, шинэ мэдлэг эзэмших үе.",8:"Амжилт, эд баялаг, эрх мэдлийн жил. Карьер, бизнест том алхам хийх, ургац хураах үе.",9:"Дуусгах, суллах жил. Хуучин зүйлсээ дуусгаж, шаардлагагүйгээ орхиж, шинэ мөчлөгт бэлдэх үе."};
+const LUCKY={1:["Улаан, алтлаг","1, 10, 19"],2:["Цагаан, мөнгөлөг","2, 11, 20"],3:["Шар","3, 12, 21"],4:["Ногоон, бор","4, 13, 22"],5:["Цайвар хөх","5, 14, 23"],6:["Ягаан","6, 15, 24"],7:["Нил ягаан","7, 16, 25"],8:["Хар, гүн хөх","8, 17, 26"],9:["Час улаан","9, 18, 27"],11:["Мөнгөлөг","2, 11, 29"],22:["Алтлаг","4, 22"],33:["Ягаан, алтлаг","6, 33"]};
+
+const NX={
+1:{a:["Шийдвэр гаргахаасаа өмнө ойр дотны хүнийхээ санааг асуу","Эхлүүлсэн зүйлээ дуусгах хугацаа тогтоо","Амжилтаа бусадтай хуваалцаж, багаа үнэл"],v:["Бүх зүйлийг ганцаараа хийх гэж ядрах","Бусдыг тушаалын өнгөөр удирдах","Тэвчээр алдаж, яаран шийдвэр гаргах"],q:"Би өөрийн замыг зоригтой туулдаг. Миний эхлүүлсэн бүхэн амжилтад хүрнэ."},
+2:{a:["Өөрийн хэрэгцээг бусдынхтай адил чухалд тооц","«Үгүй» гэж эелдгээр хэлж сур","Зөн совиндоо итгэ — анхны мэдрэмж тань ихэвчлэн зөв"],v:["Бусдын сэтгэлд таалагдах гэж өөрийгөө мартах","Жижиг үгэнд удаан гомдох","Чухал шийдвэрийг бусдаар гаргуулах"],q:"Миний эелдэг сэтгэл бол хүч. Би өөрийгөө ч бусдыг ч адил хайрладаг."},
+3:{a:["Өдөр бүр бүтээлч зүйлд 30 минут зарцуул","Нэг төслөө дуусгаад дараагийнх руу шилж","Сарын төсөв гаргаж, баримтлах дадал тогтоо"],v:["Анхаарлаа хэт олон зүйлд тараах","Сэтгэл санаагаар мөнгө үрэх","Уйдсан үедээ харилцаагаа гэнэт таслах"],q:"Би өөрийгөө чөлөөтэй илэрхийлдэг. Миний гэрэл бусдыг гэгээрүүлдэг."},
+4:{a:["Долоо хоногт нэг өдөр бүрэн амар","Шинэ санааг шууд татгалзалгүй сонсож үз","Төлөвлөгөөндөө уян хатан байх зай үлдээ"],v:["Ажилдаа хэт автаж гэр бүлээ мартах","Өөрчлөлтөөс айж боломж алдах","Бусдыг өөрийнхөө стандартаар хэт хатуу шүүх"],q:"Миний тавьсан суурь бат бөх. Би алхам алхмаар мөрөөдлөө бүтээдэг."},
+5:{a:["Олон эх үүсвэртэй орлого бий болго","Шинэ туршлагаа тэмдэглэж, сургамж гарга","Нэг зорилгод дор хаяж 3 сар тууштай зүтгэ"],v:["Тогтворгүй, нэг ажлаас нөгөө рүү үсрэх","Эрсдэлтэй, бодлогогүй зардал","Амлалтаа биелүүлэхгүй байх"],q:"Би өөрчлөлтийг угтдаг. Шинэ туршлага бүр намайг илүү баян болгодог."},
+6:{a:["Өөртөө зориулсан цагийг хуваарьтаа заавал оруул","Хайртай хүмүүсээ хянах бус, итгэ","Төгс биш байхыг өөртөө зөвшөөр"],v:["Бусдын асуудлыг өөр дээрээ үүрэх","Халамжаар дамжуулан бусдыг хянах","Ядарснаа нуух"],q:"Би бусдыг хайрлахын хэрээр өөрийгөө ч хайрладаг. Миний гэр бол аз жаргалын орон."},
+7:{a:["Өдөр бүр чимээгүй эргэцүүлэх, бясалгах цаг гарга","Итгэсэн 1–2 хүндээ сэтгэлээ нээ","Мэдлэгээ бусадтай хуваалцаж, түүгээрээ орлого ол"],v:["Хүмүүсээс бүрэн хөндийрөх","Хэт их бодож, үйлдэлгүй үлдэх","Бусдыг хэт сэжиглэх"],q:"Миний дотоод дуу хоолой мэргэн. Би хариултаа өөрөөсөө олдог."},
+8:{a:["Ажил, гэр бүлийн тэнцвэрийг ухамсартай хадгал","Баялгаа хуримтлуулахын зэрэгцээ өгөөмөр бай","Мэдрэмжээ ойр дотны хүмүүстээ илэрхийл"],v:["Бүхнийг хяналтдаа байлгах гэж оролдох","Мөнгөөр амжилтыг цорын ганц хэмжүүр болгох","Эрсдэлийг тооцоогүй том алхам хийх"],q:"Элбэг дэлбэг байдал бол миний байгалийн төлөв. Би баялгаа ухаалгаар өсгөдөг."},
+9:{a:["Өнгөрснөө уучилж, суллаж сур","Өгөөмөр байдалдаа хязгаар тогтоо","Мөрөөдлөө бодит алхам болгон хувааж хэрэгжүүл"],v:["Өнгөрсөн гомдолд зууралдах","Бусдыг аврах гэж өөрийгөө золиослох","Хэт идеалист хүлээлттэй байх"],q:"Би хайр, энэрлээр дүүрэн. Миний өгсөн бүхэн надад эргэж ирдэг."},
+11:{a:["Түгшүүрээ бясалгал, амьсгалын дасгалаар тайвшруул","Зөн совиндоо итгэж, түүнийгээ үйлдэл болго","Таныг ойлгодог хүмүүстэй ойр бай"],v:["Өөртөө эргэлзэж, авьяасаа нуух","Бусдын сэтгэлийн ачааг өөр дээрээ авах","Нойргүйдэл, ядаргааг үл тоох"],q:"Би гэрлийн зуучлагч. Миний зөн совин намайг зөв зам руу хөтөлдөг."},
+22:{a:["Том мөрөөдлөө бодит хугацаатай төлөвлөгөө болго","Найдвартай баг бүрдүүл","Амрах цагаа төлөвлөгөөндөө оруул"],v:["Бүх зүйлд төгс байдал шаардах","Өөртөө хэт их дарамт үзүүлэх","Ганцаараа бүхнийг барих"],q:"Би мөрөөдлийг бодит болгодог. Миний бүтээсэн зүйл үе дамжин үлдэнэ."},
+33:{a:["Бусдад туслахын өмнө өөрийн аяга дүүрэн эсэхийг шалга","Хил хязгаараа тодорхой тогтоо","Хайраа үг, үйлдлээр тогтмол илэрхийл"],v:["Өөрийгөө бүрэн мартах","Бусдын хариуцлагыг өөр дээрээ авах","Талархал хүлээж гомдох"],q:"Миний хайр хязгааргүй, гэхдээ би өөрийгөө ч хамгаалдаг."}};
+const PYX={1:"Шинэ зүйл эхлүүлэхээс бүү ай.",2:"Яаралгүй, харилцаагаа бэхжүүл.",3:"Өөрийгөө чөлөөтэй илэрхийл.",4:"Суурь тавих хөдөлмөр — шантарч болохгүй.",5:"Өөрчлөлтийг угт.",6:"Гэр бүлдээ цаг гарга.",7:"Амарч, эргэцүүл.",8:"Том алхам хий.",9:"Хуучнаа суллаж, шинэд бэлд."};
+function show(d,m,y){saveLast([d,m,y]);const lp=lifePath(d,m,y),L=LP[lp],bd=red(d),py=red(d+m+sum(2027)),LK=LUCKY[lp];
+ $("form").classList.add("hide");const o=$("out");o.classList.remove("hide");
+ const det=
+ sec("Таны мөн чанар",`<p style="margin:0;font-family:Lora,Georgia,serif;font-size:16px;line-height:1.6">${L.c}</p>`)+
+ sec("Хүч чадал",ul(L.s))+sec("Анхаарах тал",ul(L.w))+
+ sec("Анхаарах зүйлс",ul(NX[lp].a))+sec("Зайлсхийх зүйлс",ul(NX[lp].v))+sec("Өөртөө хэлэх үг",`<p style="margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:19px;line-height:1.5">«${NX[lp].q}»</p><p style="margin:10px 0 0;font-size:13px;color:var(--mute)">Өглөө бүр толины өмнө 3 удаа чангаар хэлээрэй.</p>`)+
+ sec("Амьдралын салбарууд",sub("Хайр дурлал",L.l)+sub("Тохирох ажил",L.j)+sub("Мөнгө санхүү",L.mo))+
+ sec(`Төрсөн өдрийн тоо · ${bd}`,`<p style="margin:0">Таны төрсөн өдөр ${LP[bd].t.toLowerCase()} тооны чанар нэмдэг: ${LP[bd].k.toLowerCase()}. Энэ нь танд байгалиасаа заяасан, хамгийн амархан гаргадаг авьяас.</p>`)+
+ sec(`2027 · Хувийн жил ${py}`,`<p style="margin:0">${PY[py]}</p><p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">2027 оны уриа:</b> ${PYX[py]}</p>`)+
+ sec("Тохирох тоонууд",`<p style="margin:0">Хайр, түншлэлд хамгийн сайн зохицох амьдралын замын тоо: <b>${L.cmp.join(", ")}</b>. Ханийнхаа төрсөн огноог энд оруулж тоог нь шалгаарай.</p>`)+
+ sec("Азтай зүйлс",ul([`Азтай өнгө: ${LK[0]}`,`Азтай өдрүүд: сар бүрийн ${LK[1]}`]));
+ o.innerHTML=`<div class="fade"><p class="kicker" style="text-align:center">${y}.${String(m).padStart(2,"0")}.${String(d).padStart(2,"0")} · Амьдралын замын тоо</p>
+ <div class="big3">${lp}</div><div class="score" style="padding-top:4px"><div class="v">${L.t}</div><p style="color:var(--mute);margin:8px 0 0">${L.k}</p></div>
+ <div id="det" style="margin-top:22px" class="${unlocked?"":"blur"}">${det}</div>
+ ${lockBox("Мөн чанар, хүч чадал, сул тал, анхаарах ба зайлсхийх зүйлс, өөртөө хэлэх үг, хайр дурлал, тохирох ажил, мөнгө, 2027 оны хувийн жил, тохирох тоонууд.")}
+ <button class="btn line" id="again">Өөр хүнийг шалгах</button></div>`;
+ $("again").onclick=()=>{o.classList.add("hide");$("form").classList.remove("hide");scrollTo(0,0)};scrollTo(0,0)}
+afterLoad();
+
+(function(){const c=$("sky"),x=c.getContext("2d");function d(){c.width=innerWidth;c.height=innerHeight;let s=5;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=0;i<60;i++){x.fillStyle=`rgba(236,230,218,${.08+r()*.35})`;x.beginPath();x.arc(r()*c.width,r()*c.height,r()*1+.3,0,7);x.fill()}}d();addEventListener("resize",d)})();
+</script>
+<script>
+// ===== funnel kit (shared) =====
+const fkEl=id=>document.getElementById(id);
+const fkGuide=t=>`<div class="guide"><div class="av">✦</div><div class="bb"><b class="n">Сахиус</b>${t}</div></div>`;
+const FK={st:{},hist:[],cur:0,S:[],N:1};
+function fkProg(n){return n?`<div class="prog"><button id="fkbk" aria-label="Буцах">‹</button><div class="bar"><i style="width:${n/FK.N*100}%"></i></div><small>${n}/${FK.N}</small></div>`:""}
+function fkGo(i,push=true){if(push)FK.hist.push(FK.cur);FK.cur=i;FK.S[i]();scrollTo(0,0);const b=fkEl("fkbk");if(b)b.onclick=()=>{if(FK.hist.length)fkGo(FK.hist.pop(),false)}}
+function fkRender(n,html,next){fkEl("stage").innerHTML=`<div class="stp fade">${fkProg(n)}${html}<div style="flex:1"></div>${next?`<button class="btn" id="fknx">${next}</button>`:""}</div>`}
+function fkPick(sel,fn,multi){document.querySelectorAll("#stage "+sel).forEach(b=>b.onclick=()=>{if(!multi)document.querySelectorAll("#stage "+sel).forEach(x=>x.classList.remove("on"));b.classList.toggle("on");fn(b)})}
+const fkOpts=(arr,cur)=>`<div class="opts">${arr.map(([v,t])=>`<button class="opt${cur===v?" on":""}" data-v="${v}">${t}</button>`).join("")}</div>`;
+function fkLoad(n,title,items,q,done){
+ fkRender(n,`<h1>${title}</h1><div class="load"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(246,234,228,.12)" stroke-width="4"/><circle id="fkrg" cx="50" cy="50" r="44" fill="none" stroke="#E8B86A" stroke-width="4" stroke-dasharray="276.5" stroke-dashoffset="276.5" stroke-linecap="round"/></svg><b id="fkpc">0%</b></div><ul class="chk">${items.map(t=>`<li>${t}</li>`).join("")}</ul><div id="fkqa"></div>`);
+ let p=0;const li=document.querySelectorAll("#stage .chk li"),step=100/(items.length+.2);
+ const tick=to=>new Promise(res=>{const t=setInterval(()=>{p++;fkEl("fkpc").textContent=p+"%";fkEl("fkrg").style.strokeDashoffset=276.5*(1-p/100);li.forEach((x,i)=>x.classList.toggle("ok",p>=(i+1)*step));if(p>=to){clearInterval(t);res()}},34)});
+ (q?tick(54).then(()=>new Promise(res=>{fkEl("fkqa").innerHTML=fkGuide("Дуусахын өмнө нэг асуулт.")+`<h1 style="font-size:23px">${q[0]}</h1>`+fkOpts(q[1]);fkPick(".opt",b=>{FK.st[q[2]]=b.dataset.v;fkEl("fkqa").innerHTML="";res()})})).then(()=>tick(100)):tick(100)).then(()=>setTimeout(done,350))}
+// түгжээтэй хэсгийг уншигдахгүй болгох
+function fkScr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L="аэиоунлмгсрт";while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/[А-яӨөҮүЁё]/g,()=>L[Math.random()*12|0])}
+function fkPolish(){const d=fkEl("det");if(!d||unlocked)return;d.dataset.orig=d.innerHTML;fkScr(d);d.style.maxHeight="620px";d.style.overflow="hidden";d.style.webkitMaskImage="linear-gradient(#000 40%,transparent)";d.style.maskImage="linear-gradient(#000 40%,transparent)"}
+setInterval(()=>{const d=fkEl("det");if(d&&unlocked&&d.dataset.orig){d.innerHTML=d.dataset.orig;delete d.dataset.orig;d.style.maxHeight="";d.style.webkitMaskImage="";d.style.maskImage="";d.classList.remove("blur")}},400);
+function fkWrap(after){const orig=show;show=function(...a){orig.apply(this,a);try{after&&after(...a)}catch(e){}fkPolish();const ag=[...document.querySelectorAll("#out button")].find(b=>/Өөр|Дахин/.test(b.textContent));if(ag)ag.onclick=()=>{fkEl("out").classList.add("hide");fkEl("form").classList.remove("hide");FK.hist=[];fkGo(0,false)}}}
+function fkStart(lastKey){fkEl("form").innerHTML='<div id="stage"></div>';fkGo(0,false);
+ setTimeout(()=>{let has=false;try{has=!!localStorage.getItem(lastKey)}catch(e){}if(unlocked&&!has&&fkEl("fkpd"))fkEl("fkpd").innerHTML=`<p class="trust" style="color:#9FD9A8;border:1px solid #9FD9A8;padding:10px;margin-top:14px">✓ Төлбөр баталгаажсан. Асуултуудад хариулахад бүрэн тайлал шууд нээгдэнэ.</p>`},900)}
+function fkTop(html){const f=document.querySelector("#out .fade");if(f)f.insertAdjacentHTML("afterbegin",html)}
+const fkYears=(def,lbl)=>{const ys=[];for(let y=2012;y>=1945;y--)ys.push(y);return`<select id="fkyr" style="margin-top:18px">${ys.map(y=>`<option value="${y}" ${y===def?"selected":""}>${lbl(y)}</option>`).join("")}</select>`};
+FK.N=3;FK.st={d:15,m:6,y:1993,focus:""};
+const FKMON=["1-р сар","2-р сар","3-р сар","4-р сар","5-р сар","6-р сар","7-р сар","8-р сар","9-р сар","10-р сар","11-р сар","12-р сар"];
+FK.S=[
+()=>{fkRender(0,`<p class="kicker" style="text-align:center">Нумерологи</p><h1>Таны <i>амьдралын замын</i> тоо</h1><p class="lead">Төрсөн он, сар, өдрийн тоонууд таны мөн чанар, авьяас, хайр дурлал, мөнгө, 2027 оны хувийн жилийг илэрхийлдэг.</p><div style="font-family:Georgia,serif;font-size:96px;color:var(--gold);text-align:center;margin:10px 0;letter-spacing:.1em">7·3·9</div><p class="trust">3 алхам · 1 минут</p><div id="fkpd"></div>`,"Эхлэх");fkEl("fknx").onclick=()=>fkGo(1)},
+()=>{const ys=[];for(let y=2012;y>=1945;y--)ys.push(y);fkRender(1,`<h1>Хэзээ төрсөн бэ?</h1><p class="lead">Нумерологид төрсөн өдрийн бүх тоог ашигладаг.</p><div class="trio"><select id="fkd">${Array.from({length:31},(_,i)=>`<option ${i+1===FK.st.d?"selected":""}>${i+1}</option>`).join("")}</select><select id="fkm">${FKMON.map((x,i)=>`<option value="${i+1}" ${i+1===FK.st.m?"selected":""}>${x}</option>`).join("")}</select><select id="fky">${ys.map(y=>`<option ${y===FK.st.y?"selected":""}>${y}</option>`).join("")}</select></div>`,"Үргэлжлүүлэх");fkEl("fknx").onclick=()=>{FK.st.d=+fkEl("fkd").value;FK.st.m=+fkEl("fkm").value;FK.st.y=+fkEl("fky").value;fkGo(2)}},
+()=>{const lp=lifePath(FK.st.d,FK.st.m,FK.st.y);fkRender(2,`${fkGuide(`Таны амьдралын замын тоо <i>${lp}</i> буюу «${LP[lp].t}». Түүний онцлог: ${LP[lp].k.toLowerCase()}.`)}<h1>Хамгийн их юуг мэдмээр байна вэ?</h1>`+fkOpts([["love","💛 Хайр дурлал"],["money","💰 Мөнгө, тохирох ажил"],["gift","✨ Миний авьяас"],["y27","📅 2027 онд намайг юу хүлээж байна"]],FK.st.focus));fkPick(".opt",b=>{FK.st.focus=b.dataset.v;setTimeout(()=>fkGo(3),250)})},
+()=>fkLoad(0,"Таны тоонуудыг тооцоолж байна",["Амьдралын замын тоог тооцоолж байна","Төрсөн өдрийн тоог тооцоолж байна","2027 оны хувийн жилийг тооцоолж байна"],null,()=>show(FK.st.d,FK.st.m,FK.st.y))];
+const FKNT={love:"«Амьдралын салбарууд · Хайр дурлал»",money:"«Амьдралын салбарууд · Тохирох ажил, Мөнгө санхүү»",gift:"«Төрсөн өдрийн тоо» ба «Хүч чадал»",y27:"«2027 · Хувийн жил»"};
+fkWrap(()=>{if(FK.st.focus)fkTop(fkGuide(`Таны асуултын хариулт тайлалын ${FKNT[FK.st.focus]} хэсэгт байна.`))});
+fkStart("zurlaga_num_last");
+</script>
+</body>
+</html>

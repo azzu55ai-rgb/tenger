@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тэнгэрийн зурлага · Сахиусны захиа</title>
+<meta name="theme-color" content="#2A1424">
+<style>
+:root{--night:#2A1424;--night2:#3A1A31;--ink:#F6EAE4;--mute:#C3A3B0;--gold:#E8B86A;--line:#5A2F4A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,.serif{font-family:Lora,Georgia,serif;font-weight:400}
+.wrap{max-width:460px;margin:0 auto;padding:22px 22px 60px;position:relative;z-index:1}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.brand{font-size:15px;letter-spacing:.32em;text-transform:uppercase;font-family:Lora,Georgia,serif;color:var(--ink);text-decoration:none}
+.pill{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-size:38px;line-height:1.06;margin:0 0 14px;letter-spacing:-.015em}
+h1 i{font-style:italic}
+.lead{color:var(--mute);font-size:15px;margin:0 0 26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+.pair>div{padding:18px 0}
+.pair>div+div{border-left:1px solid var(--line);padding-left:16px}
+.pair>div:first-child{padding-right:16px}
+.lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+select{width:100%;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:18px;font-family:Lora,Georgia,serif;-webkit-appearance:none;appearance:none;border-radius:0;margin-bottom:12px}
+select:focus{outline:none;border-color:var(--ink)}
+option{background:var(--night)}
+.note{font-size:12px;color:var(--mute);margin:0 0 24px}
+.btn{display:block;width:100%;background:var(--ink);color:var(--night);border:0;padding:18px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.hide{display:none}
+.fade{animation:f .5s ease}@keyframes f{from{opacity:0}to{opacity:1}}
+.score{text-align:center;padding:26px 0 6px}
+.score .num{font-family:Lora,Georgia,serif;font-size:96px;line-height:1}
+.score .num small{font-size:28px;color:var(--mute)}
+.score .v{font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);font-size:20px;margin-top:6px}
+.who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:22px 0;text-align:center}
+.who>div{flex:1}
+.who b{display:block;font-family:Lora,Georgia,serif;font-weight:400;font-size:19px}
+.who span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.who .x{flex:0 0 30px;color:var(--gold);font-family:Lora,Georgia,serif;font-style:italic}
+.row{border-bottom:1px solid var(--line);padding:18px 0}
+.row .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.row .h span:first-child{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.row .h span:last-child{font-family:Lora,Georgia,serif;font-size:20px}
+.row .r{font-family:Lora,Georgia,serif;font-size:17px;margin-bottom:4px}
+.row p{margin:0;color:var(--ink);font-size:15px}
+.tr{height:1px;background:var(--line);margin:10px 0 2px;position:relative}
+.tr i{display:block;height:1px;background:var(--ink);position:relative}
+.tr i:after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.lock{border:1px solid var(--line);padding:22px 18px;margin-top:22px;text-align:center}
+.lock h2{font-size:24px;margin:0 0 8px}
+.lock p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lock input{width:100%;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font-size:17px;padding:10px;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-family:"Courier New",monospace;margin-bottom:6px}
+.lock input:focus{outline:none}
+.err{color:#D98A6A;font-size:13px;min-height:18px;margin-bottom:8px}
+.blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.6}
+.adv{border-top:1px solid var(--line);padding:20px 0}
+.adv h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400;margin:0 0 10px}
+.adv ul{margin:0;padding:0;list-style:none}.adv li{padding-left:20px;position:relative;margin:7px 0}.adv li:before{content:"—";position:absolute;left:0;color:var(--mute)}
+.foot{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:40px}
+
+.inrow{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+.big3{font-family:Lora,Georgia,serif;font-size:110px;line-height:1;text-align:center}
+.cal12{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
+.cal12 div{background:var(--night);padding:10px 2px;text-align:center;font-size:11px;color:var(--mute)}
+.cal12 div b{display:block;font-family:Lora,Georgia,serif;font-weight:400;font-size:15px;color:var(--ink)}
+.cal12 div.g{background:#4A2238}.cal12 div.g b{color:var(--gold)}
+.cal12 div.r b{color:#B97B66}
+.seg{display:flex;border:1px solid var(--line);margin-bottom:12px}.seg button{flex:1;background:none;border:0;color:var(--mute);padding:11px;font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.seg button.on{background:var(--ink);color:var(--night)}
+</style>
+
+<style id="theme">@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-ext-400-italic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20AE,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}html{background:#3B1A33!important;min-height:100%}body{min-height:100vh;background:linear-gradient(170deg,#2A1424 0%,#3B1A33 55%,#4A1F3A 100%) fixed!important}body{font-family:Lora,Georgia,serif!important}#sky{opacity:.7!important}</style>
+<script src="/bagts.js"></script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+<header><a class="brand" href="index.html">Тэнгэрийн зурлага</a><div class="pill">№ 00</div></header>
+<style>
+.today{border:1px solid var(--line);padding:18px;margin:0 0 30px;display:flex;gap:16px;align-items:center}
+.today .mini{flex:0 0 80px;height:120px}
+.today p{margin:0}
+.tcap{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.tq{font-family:Lora,Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.45}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.topics button{background:var(--night);border:0;color:var(--ink);padding:16px 10px;font-family:Lora,Georgia,serif;font-size:16px;cursor:pointer;text-align:left}
+.topics button small{display:block;font-family:inherit;font-size:11px;color:var(--mute);margin-top:3px;font-family:Lora,Georgia,serif}
+.topics button.on{background:var(--ink);color:var(--night)}.topics button.on small{color:#555}
+.namein{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:18px;padding:10px 0;font-family:Lora,Georgia,serif;margin-bottom:12px;border-radius:0}
+.namein:focus{outline:none;border-color:var(--ink)}
+.deck{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:18px 0 10px}
+.cd{aspect-ratio:2/3;perspective:600px;cursor:pointer;background:none;border:0;padding:0}
+.cd .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.cd.flip .in{transform:rotateY(180deg)}
+.cd .bk,.cd .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden}
+.bk{background:radial-gradient(circle at 50% 40%,#5A2648 0,#2A1424 75%);border:1px solid #B8904F;box-shadow:inset 0 0 0 3px #2A1424,inset 0 0 0 4px rgba(232,184,106,.55)}
+.bk:before{content:"";position:absolute;inset:8%;background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(232,184,106,.13) 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,rgba(232,184,106,.13) 7px 8px)}
+.bk:after{content:"";position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid #E8B86A;background:radial-gradient(#E8B86A 0 14%,#3A1A31 15% 100%);box-shadow:0 0 0 4px #3A1A31,0 0 0 5px rgba(232,184,106,.5),0 0 18px rgba(232,184,106,.35)}
+.fc{transform:rotateY(180deg);background:radial-gradient(circle at 50% 42%,#5C2A4C 0,#3A1A31 55%,#24101F 100%);color:#E8B86A;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:9% 6% 10%;border:1px solid #B8904F;box-shadow:inset 0 0 0 3px #24101F,inset 0 0 0 4px rgba(232,184,106,.6),inset 0 0 30px rgba(0,0,0,.4)}
+.fc .crn{position:absolute;inset:6%;pointer-events:none;background:radial-gradient(circle,#E8B86A 1.5px,transparent 2px) 0 0/100% 100% no-repeat,radial-gradient(#E8B86A 1.5px,transparent 2px) left top/10px 10px no-repeat,radial-gradient(#E8B86A 1.5px,transparent 2px) right top/10px 10px no-repeat,radial-gradient(#E8B86A 1.5px,transparent 2px) left bottom/10px 10px no-repeat,radial-gradient(#E8B86A 1.5px,transparent 2px) right bottom/10px 10px no-repeat}
+.fc .rn{font-family:Lora,Georgia,serif;font-size:9px;letter-spacing:.25em;color:#E8B86A;opacity:.85}
+.fc .ic{width:66%;flex:1;fill:none;stroke:#F0C67A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(240,198,122,.45))}
+.fc .nm{font-family:Lora,Georgia,serif;font-size:10px;line-height:1.15;color:#F6EAE4}
+.cd.pick{transform:translateY(-6px)}.cd.pick .bk{border-color:var(--gold);box-shadow:0 0 18px rgba(200,169,106,.45)}
+.cd.dim{opacity:.25;pointer-events:none;transition:opacity .4s}
+.cnt{text-align:center;font-family:Lora,Georgia,serif;font-style:italic;color:var(--gold);min-height:24px}
+.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 8px}
+.spread .cd{cursor:default}
+.spread .fc .nm{font-size:15px}.spread .fc .rn{font-size:11px}.spread .fc .ic{width:74%;stroke-width:2.2}.spread .cd{box-shadow:0 14px 30px -10px rgba(0,0,0,.6);border-radius:8px}
+.pos{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;margin-top:8px;line-height:1.4}
+.letter{border:1px solid #8E6A3E;padding:22px 20px;margin:22px 0;background:linear-gradient(#3A1A30,#2E1528)}
+.letter p{font-family:Lora,Georgia,serif;font-size:16.5px;line-height:1.6;margin:0 0 12px}
+.letter .sig{text-align:right;font-style:italic;color:var(--gold);margin:0}
+.cardread{border-top:1px solid var(--line);padding:20px 0}
+.cardread .h{display:flex;justify-content:space-between;align-items:baseline}
+.cardread .h b{font-family:Lora,Georgia,serif;font-weight:400;font-size:22px}
+.cardread .h span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.cardread .k{font-style:italic;color:var(--mute);font-family:Lora,Georgia,serif;margin:2px 0 10px}
+.cardread .q{font-family:Lora,Georgia,serif;font-style:italic;font-size:17px;border-left:1px solid var(--gold);padding-left:14px;margin:12px 0}
+</style>
+<section id="form" class="fade">
+<div class="today" id="today"></div>
+<p class="kicker">Сахиусны захиа</p>
+<h1>Яг одоо <i>сахиус тань</i> танд юу хэлэх гэж байна вэ?</h1>
+<p class="lead">Асуултаа сэтгэлдээ тодорхой бодоод, 24 бэлгэдлийн хөзрөөс гурвыг сонгоно уу. Сахиус тань өнгөрсөн, одоо, ирээдүйн тухай гурван захиас илгээж байна.</p>
+<div class="lbl">Таны асуулт</div>
+<div class="topics" id="topics"></div>
+<div class="pair" style="border-top:0"><div><div class="lbl">Таны нэр</div><input class="namein" id="nm" placeholder="Нэр" maxlength="24" autocomplete="off"></div><div><div class="lbl">Төрсөн он</div><select id="y"></select></div></div>
+<p class="note">Нэр, төрсөн онгоор тань захиасыг таны махбод, жилтэй уялдуулна.</p>
+<button class="btn" id="go">Хөзрөө сонгох</button>
+</section>
+<section id="pick" class="hide fade">
+<p class="kicker">Гурван хөзөр сонгоно уу</p>
+<h1 style="font-size:30px">Сэтгэлээ <i>тайвшруулаад</i> зөнгөөрөө сонго</h1>
+<div class="deck" id="deck"></div>
+<p class="cnt" id="cnt"></p>
+</section>
+
+<section id="out" class="hide"></section>
+<p class="foot">© 2026 Тэнгэрийн зурлага</p>
+</div>
+<script>
+const SALT="zurlaga-zah::",PAY_URL="/#bagts",PAY_HASH="9e353f48dacd6b48e11af96810eb498245bd899e774e115a8943de43a1b8a893",LKEY="zurlaga_zah",PRICE="4,900";
+const $=s=>document.getElementById(s);
+let unlocked=!!window.TZ_ACTIVE;try{unlocked=unlocked||localStorage.getItem(LKEY)==="1"}catch(e){}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F6EAE4;color:#2A1424;padding:10px 16px;font-size:13px;z-index:9";document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+function lockBox(desc){return unlocked?"":`<div class="lock" id="lock"><h2>Бүрэн тайлал</h2><p>${desc}</p><a class="btn" href="${PAY_URL}" style="text-decoration:none;margin-bottom:14px">Тэнгэрийн багц · ${PRICE}₮</a><p style="margin:0;font-size:12px">QPay, SocialPay, банкны апп. Төлсний дараа тайлал автоматаар нээгдэнэ.</p></div>`}
+function saveLast(a){try{localStorage.setItem(LKEY+"_last",JSON.stringify(a))}catch(e){}}
+const sec=(h,body)=>`<div class="adv"><h3>${h}</h3>${body}</div>`;
+const sub=(h,p)=>`<p style="margin:10px 0 0"><b class="serif" style="font-weight:400;color:var(--gold)">${h}.</b> ${p}</p>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function afterLoad(){(async()=>{const u=new URLSearchParams(location.search).get("u");if(u&&await sha(SALT+"PAY:"+u)===PAY_HASH){unlocked=true;try{localStorage.setItem(LKEY,"1")}catch(e){}history.replaceState(null,"",location.pathname);toast("Төлбөр баталгаажлаа — тайлал нээгдлээ");try{const l=JSON.parse(localStorage.getItem(LKEY+"_last"));if(l)show(...l)}catch(e){}}})()}
+// shared zurhai data
+const ANI=["Хулгана","Үхэр","Бар","Туулай","Луу","Могой","Морь","Хонь","Бич","Тахиа","Нохой","Гахай"];
+const EL=["Төмөр","Ус","Мод","Гал","Шороо"];
+const ELADJ={"Мод":"Модон","Гал":"Гал","Шороо":"Шороон","Төмөр":"Төмөр","Ус":"Усан"};
+const GEN={"Мод":"Гал","Гал":"Шороо","Шороо":"Төмөр","Төмөр":"Ус","Ус":"Мод"};
+const CTRL={"Мод":"Шороо","Шороо":"Ус","Ус":"Гал","Гал":"Төмөр","Төмөр":"Мод"};
+const MNAME=["","Нэгэн цагаан","Хоёр хар","Гурван хөх","Дөрвөн ногоон","Таван шар","Зургаан цагаан","Долоон улаан","Найман цагаан","Есөн улаан"];
+const MEL=["","Төмөр","Ус","Ус","Мод","Шороо","Төмөр","Гал","Төмөр","Гал"];
+const ECOL={"Мод":"Ногоон","Гал":"Улаан, ягаан","Шороо":"Шар, бор","Төмөр":"Цагаан, алтлаг","Ус":"Хар, гүн хөх"};
+function info(y){const el=EL[Math.floor((y%10)/2)];const ai=((y-4)%12+12)%12;let m=7-(((y-1984)%9)+9)%9;if(m<1)m+=9;return{y,el,a:ANI[ai],ai,m,mel:MEL[m]}}
+const C=[
+{n:"Хийморь",s:"≋",k:"Эрч хүч, сэргэлт",q:"Ач минь, хийморь чинь сэргэж байна. Толгойгоо өндөр өргөж яв.",L:"Хайрын харилцаанд шинэ амьсгал орно. Санаачилгыг та өөрөө гарга, хариу ирнэ.",M:"Ажил хэрэгт өгсөх цаг ирж байна. Удаан хойшлуулсан санаагаа одоо эхлүүл.",W:"Амьдралын чинь салхи эргэж, урагшлах хүч нэмэгдэж байна.",F:"Гэрт чинь сэргэлт орж, хүмүүс чинь таныг түшиж байна.",a:"Өглөө бүр гадаа гарч цэвэр агаар амьсгалж, хүслээ чангаар хэл.",z:"Бусдын атаа жөтөөнд хийморио бүү унагаа."},
+{n:"Мөнх тэнгэр",s:"◯",k:"Хамгаалал, хувь заяа",q:"Чамайг дээрээс харж байгаа нүд бий. Ганцаардсан гэж бүү бод.",L:"Танд тохирох хүн тэнгэрийн зурлагаар аль хэдийн ойртож байна. Яарах хэрэггүй.",M:"Санаа зовсон мөнгөний асуудал гэнэтийн газраас шийдэгдэнэ.",W:"Та зөв замдаа байна. Эргэлзээгээ тавь.",F:"Өвөг дээдсийн ерөөл гэр бүлийг тань бүрхэж байна.",a:"Сар шинийн өдөр тэнгэрт сүү өргөж, гэр бүлийнхээ төлөө ерөөл тавь.",z:"Хувь заяагаа бусадтай харьцуулж гомдох."},
+{n:"Бүргэд",s:"⋀",k:"Алсын хараа",q:"Өндөрт гар, дээрээс хар. Жижиг зүйлд бүү гацаарай.",L:"Харилцаагаа өнөөдрөөр биш, 5 жилийн дараагаар хэмж. Тэр хүн таны ирээдүйд багтах уу?",M:"Том зорилго тавих цаг. Жижиг ашгаас илүү урт хугацааны боломжийг хар.",W:"Таны мэдрэмж хурц байна. Анзаарсан зүйлдээ итгэ.",F:"Гэр бүлийнхээ ирээдүйн төлөвлөгөөг та гаргах ёстой.",a:"Энэ сард 1 жилийн зорилгоо цаасан дээр бичиж, нүдэнд харагдах газар өлгө.",z:"Өнгөрсөн алдаагаа дахин дахин эргэцүүлэх."},
+{n:"Цагаан хадаг",s:"☰",k:"Ариун санаа, хүндлэл",q:"Цагаан сэтгэлээр хандсан хүнд цагаан зам нээгддэг юм шүү.",L:"Чин сэтгэлээ илэрхийлэх цаг. Хэлж чадаагүй үгээ хэл.",M:"Хүндлэл, нэр хүнд чинь ашиг авчирна. Итгэлцэл хамгийн том хөрөнгө.",W:"Таны цагаан санаа бусдад хүрч, хариугаа өгнө.",F:"Ахмадаа эргэж, хүндэлж очих цаг. Ерөөл нь танд хэрэгтэй.",a:"Энэ долоо хоногт ахмад хүнийг зорьж очиж, бэлэгтэй мэнд мэд.",z:"Хов жив, муу үгэнд оролцох."},
+{n:"Галын голомт",s:"△",k:"Гэр бүл, дулаан",q:"Гал голомтоо сахь, ач минь. Бүх хүч эндээс эхэлдэг.",L:"Хайр тань гэр бүл болох зүг рүү явж байна. Дулааныг хадгал.",M:"Гэрийн санхүүг цэгцлэх цаг. Хадгаламж эхлүүлэхэд тохиромжтой.",W:"Таны хүч гадна биш, гэрт тань байна. Ойрын хүмүүсээ түшиглэ.",F:"Гэр бүлд эв найрамдал орно. Хамтдаа хоол идэх цагийг олшруул.",a:"Долоо хоногт нэг удаа гэр бүлээрээ ширээ тойрч, утасгүй ярилц.",z:"Гэрийн хэрүүлийг гадагш гаргах."},
+{n:"Цагаан морь",s:"⟡",k:"Шинэ эхлэл, аян",q:"Цагаан морио эмээллэ. Зам чинь нээлттэй байна.",L:"Шинэ танил, шинэ эхлэл. Хуучин сэтгэлийн шархаа ард нь орхи.",M:"Шинэ ажил, шинэ орлогын эх үүсвэр гарч ирнэ. Санал ирвэл тат.",W:"Аян зам, нүүдэл, өөрчлөлт танд аз авчирна.",F:"Гэр бүлээрээ хамт аялах, шинэ зүйл хийх нь холбоог бэхжүүлнэ.",a:"Энэ сард нэг шинэ зүйлийг анх удаа турш.",z:"«Одоо биш, дараа» гэж боломжоо хойшлуулах."},
+{n:"Овоо",s:"⛰",k:"Тулгуур, тогтвор",q:"Чулуу чулуугаар овоо болдог. Өдөр бүр бага багаар хий.",L:"Харилцаа тань тогтворжих шатанд байна. Итгэлцлийг алхам алхмаар бүтээ.",M:"Мөнгө тогтмол хуримтлалаас өсөнө. Сар бүр бага ч гэсэн хадгал.",W:"Хурд биш, тууштай байдал танд ялалт авчирна.",F:"Гэр бүлийн уламжлал, ёс заншлаа сэргээх нь хүч өгнө.",a:"Өдөр бүр 15 минутыг зорилгодоо зориулах дадал тогтоо.",z:"Хурдан баяжих амлалтад итгэх."},
+{n:"Гол ус",s:"∿",k:"Урсгал, уян хатан",q:"Ус чулууг хүчээр биш, тэсвэрээр элээдэг юм.",L:"Зөрүүдлэхээс илүү уян хатан бай. Зөөлөн үг хатуу зүрхийг уяраана.",M:"Мөнгөний урсгал нээгдэж байна. Орлого орж ирэх суваг олшрох нь.",W:"Эсэргүүцэхээ боль, амьдралын урсгалд итгэ.",F:"Гэр бүлд уян хатан хандвал зөрчил аяндаа намжина.",a:"Ус ихээр уу, гэрийн зүүн хойд буланд цэвэр устай аяга тавь.",z:"Хатуу зөрүүд, «би л зөв» гэсэн бодол."},
+{n:"Сар",s:"☾",k:"Зөн, далд мэдрэмж",q:"Шөнийн сар нууцыг гэрэлтүүлдэг. Зүүдээ анхаар.",L:"Хэлээгүй мэдрэмж бий. Тэр хүний сэтгэлийг зөнгөөрөө мэдэрч байгаа шүү.",M:"Санхүүгийн шийдвэрээ дор нь бүү гарга, нэг шөнө хоносны дараа шийд.",W:"Таны зөн совин хурцаар ажиллаж байна. Дотоод дуу хоолойгоо сонс.",F:"Гэр бүлийн эмэгтэй хүн танд чухал зөвлөгөө өгнө.",a:"Орны дэргэд дэвтэр тавьж, зүүдээ бичиж бай.",z:"Санаа зовнилоо дотроо дарж байх."},
+{n:"Нар",s:"☼",k:"Амжилт, гэрэл",q:"Нар хүн бүрт ижил тусдаг. Чиний ээлж ирлээ.",L:"Хайр дурлал гэрэлтэй байна. Аз жаргалаа нуух хэрэггүй.",M:"Амжилт, урамшуулал, ашиг ирэх үе. Хөдөлмөрийн үр шим чинь харагдана.",W:"Та анхаарлын төвд гарах цаг. Өөрийгөө илэрхийл.",F:"Гэр бүлд баяр баясгалан, сайн мэдээ ирнэ.",a:"Өглөө нар мандахаас өмнө босож, өдрийн төлөвлөгөөгөө гарга.",z:"Бардам зан, амжилтаа хэт гайхуулах."},
+{n:"Од",s:"✦",k:"Найдвар, хүсэл",q:"Хүслээ тэнгэрт хэл. Од бүр нэг хүслийг сахидаг.",L:"Хүсэж байгаа хайраа тодорхой төсөөл. Таны хүсэл биелэх замдаа байна.",M:"Мөрөөдлийн ажил, төслийнхөө эхний алхмыг одоо хий.",W:"Найдвараа бүү алд. Харанхуй цаг удахгүй өнгөрнө.",F:"Хүүхэд, залуу үеийнхэнд итгэл хүлээлгэх нь сайн үр дүн өгнө.",a:"Шөнө тэнгэр рүү харж 3 хүслээ шивнэ.",z:"«Надад хэзээ ч болохгүй» гэх сөрөг бодол."},
+{n:"Өлзий хээ",s:"⌘",k:"Эв нэгдэл, холбоо",q:"Үзүүр төгсгөлгүй өлзий шиг сайн үйл чинь эргэж ирдэг.",L:"Хувь тавилангаар холбогдсон хүн бий. Энэ холбоо санамсаргүй биш.",M:"Хамтын ажиллагаа ашигтай. Ганцаараа биш, түнштэй хий.",W:"Таны хийсэн сайн үйлс одоо эргэж ирж байна.",F:"Холдсон төрөл садантайгаа эргэн холбогдох цаг.",a:"Удаан яриагүй хамаатан, найздаа өнөөдөр залга.",z:"Хүмүүстэй харилцаагаа таслах, гомдол хадгалах."},
+{n:"Тооно",s:"✳",k:"Гэрэл, нээлт",q:"Тооноор гэрэл ордог шиг ухаарал чамд орж байна.",L:"Харилцааны нууц нэг зүйл илэрхий болно. Ойлголцол гүнзгийрнэ.",M:"Шинэ санаа, гарц нээгдэнэ. Сурах, мэдлэг нэмэх нь мөнгө авчирна.",W:"Удаан бодсон асуултынхаа хариуг та удахгүй олно.",F:"Гэрт гэрэл гэгээ орно. Гэрээ цэвэрлэж, агааржуул.",a:"Энэ долоо хоногт гэрийнхээ хог хаягдлыг цэвэрлэж, цонхоо нээ.",z:"Үнэнээс нүүр буруулах."},
+{n:"Морин хуур",s:"♫",k:"Сэтгэл, хайр",q:"Сэтгэлийн утсаа зөөлөн хөндөөрэй. Хайр аялгуу шиг урсдаг.",L:"Хайр дурлалын хувьд маш сайн үе. Романтик мөчийг өөрөө бүтээ.",M:"Авьяас, бүтээлч ур чадвар тань орлого болж хувирна.",W:"Зүрх сэтгэлийнхээ дуудлагыг дага.",F:"Гэр бүлээрээ дуулж, хөгжилдөх нь хамгийн сайн эм.",a:"Сэтгэл хөдөлгөдөг дуугаа сонсоод, хайртай хүндээ илгээ.",z:"Мэдрэмжээ хэт дарж, хүйтэн мэт харагдах."},
+{n:"Чоно",s:"⋎",k:"Зориг, хамгаалал",q:"Чоно сүргээ хаядаггүй. Чиний хүмүүс чамд найдаж байна.",L:"Хайртай хүнээ хамгаалж, түүний төлөө зогсох цаг.",M:"Зоригтой шийдвэр гаргах шаардлагатай. Айдас таныг саатуулж байна.",W:"Та бодсоноос хүчтэй. Сорилтыг нүүр тулж угт.",F:"Гэр бүлийн гишүүнд таны дэмжлэг хэрэгтэй байна.",a:"Айж байгаа нэг зүйлээ энэ долоо хоногт заавал хий.",z:"Ганцаараа бүх ачааг үүрэх."},
+{n:"Буга",s:"ᛉ",k:"Гоо сайхан, эмзэг сэтгэл",q:"Буга эвэрээ өндөр өргөдөг. Өөрийгөө хайрла.",L:"Өөрийгөө хайрлах тусам хайр татагдана. Өөртөө анхаар.",M:"Гоо сайхан, урлаг, бүтээлтэй холбоотой ажил ашигтай.",W:"Эмзэг байх нь сул тал биш, таны хүч.",F:"Гэрийнхэндээ зөөлөн, эелдэг хандвал бүх зүйл зөөлөрнө.",a:"Өөртөө зориулж нэг өдөр гарга: амар, үзэсгэлэнтэй зүйлсээр хүрээлүүл.",z:"Бусдын үнэлгээнээс хэт хамааран өөрийгөө голох."},
+{n:"Тэмээ",s:"∩",k:"Тэвчээр, хол зам",q:"Тэмээ говийг тэвчээрээр туулдаг. Чиний зам ч дуусна.",L:"Хайр тэвчээр шаардаж байна. Хүлээлт чинь дэмий биш.",M:"Хөрөнгө оруулалт удаан ч гэсэн үр өгнө. Тэвчээртэй бай.",W:"Урт аялал, хол хүрэх зорилго танд ашигтай.",F:"Гэр бүлийн хэцүү үеийг тэвчээрээр давна.",a:"Үр дүнг яаруулахгүйгээр өдөр бүр жижиг алхам хий.",z:"Хэт яарч, бүхнийг нэг дор хүсэх."},
+{n:"Цагаан идээ",s:"◌",k:"Ариусал, ерөөл",q:"Сүүн цагаан ерөөлөөр замыг чинь цайруулъя.",L:"Хуучин гомдлыг уучилж, харилцаагаа цэвэрлэ.",M:"Өр зээлээ цэгцлэх, тооцоогоо цэвэрлэх цаг.",W:"Сэтгэлээ ариусгавал шинэ зүйл орж ирэх зай гарна.",F:"Гэр бүлийн гишүүдийн хооронд уучлал, эвлэрэл болно.",a:"Өглөө гэрээсээ гарахдаа сүүн цагаан ерөөлөө өөртөө хэл.",z:"Хуучин хорсол, өшөө санах."},
+{n:"Хонгор салхи",s:"〜",k:"Өөрчлөлт, мэдээ",q:"Салхи сайн мэдээ авчирч байна. Чихээ тавиад сонс.",L:"Удаан хүлээсэн мессеж, дуудлага ирнэ.",M:"Ажлын өөрчлөлт, шинэ мэдээлэл боломж болно.",W:"Өөрчлөлтөөс бүү ай. Энэ салхи таныг урагш түлхэж байна.",F:"Гэр бүлд шинэ гишүүн, баярт мэдээ ирэх төлөвтэй.",a:"Утас, мессежээ анхааралтай шалга. Чухал мэдээ ирнэ.",z:"Таамаг, цуурхалд итгэж яарч шийдэх."},
+{n:"Шонхор",s:"➶",k:"Хурд, боломж",q:"Шонхор олзоо нэг удаа л хардаг. Боломжоо бүү алд.",L:"Таалагдсан хүндээ хурдан, тодорхой хариу өг.",M:"Богино хугацааны боломж гарч ирнэ. Шуурхай хөдөл.",W:"Эргэлзэх цаг биш, шийдэх цаг.",F:"Гэр бүлийн хүлээгдсэн шийдвэрийг одоо гарга.",a:"Ирсэн санал, боломжид 24 цагийн дотор хариу өг.",z:"Хэт удаан эргэлзэх."},
+{n:"Модон аяга",s:"◡",k:"Хангалуун, хүлээн авах",q:"Аягаа өргөөрэй. Тэнгэр чамд өгөхөөр хүлээж байна.",L:"Хайрыг хүлээн авахад нээлттэй бай. Та хайр хүртэх ёстой.",M:"Мөнгө орж ирэх сав тань нээлттэй байна. Ирсэн бэлгийг татгалзах хэрэггүй.",W:"Байгаа зүйлдээ талархах нь илүү ихийг татна.",F:"Гэрт тань хангалуун, элбэг дэлбэг байдал орно.",a:"Орой бүр талархах 3 зүйлээ бич.",z:"Тусламж, бэлгийг ичингүйрэн татгалзах."},
+{n:"Хаалга",s:"⊓",k:"Шинэ үүд, сонголт",q:"Нэг хаалга хаагдвал өөр нэг нь нээгддэг. Урд чинь шинэ үүд байна.",L:"Сонголтын өмнө байна. Зүрх тань аль хэдийн хариугаа мэдэж байгаа.",M:"Шинэ ажил, шинэ зах зээлийн үүд нээгдэнэ.",W:"Хуучныг орхиж, шинэ эхлэл рүү алхах цаг.",F:"Гэрээ сэргээн засах, нүүх тухай бодол сайн үр дүнтэй.",a:"Гэрийнхээ хаалгыг цэвэрлэж, үүдэнд нь тод өнгийн зүйл тавь.",z:"Хаагдсан хаалгыг тогшсоор байх."},
+{n:"Хад чулуу",s:"■",k:"Сорилт, тэсвэр",q:"Хад шуурганд хугардаггүй. Чи ч гэсэн тэсвэрлэнэ.",L:"Харилцаа тань сорилттой үед байгаа ч энэ нь бэхжүүлэх сорилт.",M:"Санхүүгийн хүндрэл түр зуурынх. Зардлаа хянаад тэвчээрээр давна.",W:"Хүнд үе таныг илүү хүчтэй болгож байна.",F:"Гэр бүлийн хамгийн бат түшиг нь та өөрөө.",a:"Энэ сард зардлаа бичиж, хэрэггүй зардлаа танагтун.",z:"Бууж өгөх, «болохгүй нь» гэж шийдэх."},
+{n:"Хэнгэрэг",s:"◉",k:"Дуудлага, сэрэл",q:"Хэнгэрэгний дуу чамайг сэрээж байна. Амьдралын дуудлагаа сонс.",L:"Сэтгэлийн гүнд байгаа хүслээ хүлээн зөвшөөр. Хуурамч харилцаанаас ангижир.",M:"Таны жинхэнэ авьяас, хүсэл тань мөнгө олох зам тань байна.",W:"Та өөрийн зорилгодоо ойртож байна. Дотоод дуудлагаа дага.",F:"Удамд тань авьяастай хүмүүс бий. Тэдний ул мөрийг мөрдөөрэй.",a:"Өвөг дээдсийнхээ тухай хуучин зураг, түүх сонирхож, ахмадаасаа асуу.",z:"Бусдын хүслээр амьдрах."}];
+const TOP=[["L","Хайр дурлал","Тэр хүн, ирээдүйн хань"],["M","Мөнгө, ажил","Орлого, карьер, бизнес"],["W","Амьдралын зам","Ерөнхий хувь заяа"],["F","Гэр бүл","Гэр, үр хүүхэд, төрөл"]];
+const POS=["Өнгөрсөн · таны үндэс","Одоо · сахиусны дохио","Ирээдүй · тэнгэрийн зам"];
+const RN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV"];
+let topic="L",picks=[];
+const IC=[
+'<path d="M30 88V12"/><path d="M30 16c12-6 22 6 36 0v14c-14 6-24-6-36 0"/><path d="M30 36c12-6 22 6 36 0v14c-14 6-24-6-36 0"/><circle cx="72" cy="72" r="6"/>',
+'<circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="30"/><path d="M50 8v8M50 84v8M8 50h8M84 50h8M20 20l6 6M74 74l6 6M80 20l-6 6M26 74l-6 6"/>',
+'<path d="M50 44c-8-14-22-20-40-18 10 6 16 14 18 22 8-4 16-6 22-4z"/><path d="M50 44c8-14 22-20 40-18-10 6-16 14-18 22-8-4-16-6-22-4z"/><path d="M44 46l6-8 6 8-6 30z"/><path d="M42 76l8 8 8-8"/>',
+'<path d="M26 18c4 30-6 44 0 66M74 18c-4 30 6 44 0 66"/><path d="M26 18c16 8 32 8 48 0"/><path d="M26 84v8M33 85v8M40 86v8M60 86v8M67 85v8M74 84v8"/><path d="M40 40c6 4 14 4 20 0M40 58c6 4 14 4 20 0"/>',
+'<path d="M50 20c-10 14-18 22-18 34a18 18 0 0 0 36 0c0-12-8-20-18-34z"/><path d="M50 44c-4 6-7 9-7 14a7 7 0 0 0 14 0c0-5-3-8-7-14z"/><path d="M22 84h56M30 84l-6 10M70 84l6 10M50 84v10"/>',
+'<path d="M30 80c0-30 4-48 20-58 10-6 22-4 26 6l-6 4c-4-4-10-4-12 2 6 2 10 8 10 16 0 10-8 14-14 14"/><path d="M48 22l-4-10 10 6"/><path d="M30 80h30"/><circle cx="60" cy="32" r="2" fill="currentColor"/>',
+'<path d="M18 86h64"/><path d="M24 86l10-16h32l10 16"/><path d="M32 70l8-14h20l8 14"/><path d="M40 56l6-10h8l6 10"/><path d="M50 46V8"/><path d="M50 12l14 6-14 6"/>',
+'<path d="M10 34c10-8 20-8 30 0s20 8 30 0 20-8 20-8"/><path d="M10 52c10-8 20-8 30 0s20 8 30 0 20-8 20-8"/><path d="M10 70c10-8 20-8 30 0s20 8 30 0 20-8 20-8"/>',
+'<path d="M60 16a34 34 0 1 0 22 54 28 28 0 1 1-22-54z"/><path d="M74 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="82" cy="50" r="1.6" fill="currentColor"/>',
+'<circle cx="50" cy="50" r="18"/><path d="M50 10v14M50 76v14M10 50h14M76 50h14M22 22l10 10M68 68l10 10M78 22L68 32M32 68L22 78"/><circle cx="50" cy="50" r="6"/>',
+'<path d="M50 8l8 26 26-8-18 20 18 20-26-8-8 26-8-26-26 8 18-20-18-20 26 8z"/><circle cx="50" cy="46" r="6"/>',
+'<path d="M30 30h40v40H30z"/><path d="M30 30c-14-14-14 0 0 0M70 30c14-14 14 0 0 0M30 70c-14 14-14 0 0 0M70 70c14 14 14 0 0 0"/><path d="M30 43h40M30 57h40M43 30v40M57 30v40"/>',
+'<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="10"/><path d="M50 16v24M50 60v24M16 50h24M60 50h24M26 26l17 17M57 57l17 17M74 26L57 43M43 57L26 74"/>',
+'<path d="M46 12c-6 2-8 10-2 14l2 2"/><path d="M48 28v34"/><path d="M54 28v34"/><path d="M36 62h30l-4 28H40z"/><path d="M46 12c8-4 16 2 12 10"/><path d="M42 76h18"/>',
+'<path d="M24 80l8-30 10 10 8-30 8 30 10-10 8 30"/><path d="M24 80h52"/><circle cx="42" cy="58" r="2" fill="currentColor"/><circle cx="58" cy="58" r="2" fill="currentColor"/><path d="M46 70l4 4 4-4"/>',
+'<path d="M50 90V54"/><path d="M50 54c-8-6-14-16-14-28M36 40l-12-8M36 30l-6-14M50 54c8-6 14-16 14-28M64 40l12-8M64 30l6-14"/><ellipse cx="50" cy="62" rx="8" ry="10"/>',
+'<path d="M12 74h76"/><path d="M18 74c0-18 6-28 14-28s10 10 14 10 6-18 16-18 14 14 14 36"/><path d="M76 40l8-6v-6"/><path d="M28 74v14M40 74v14M64 74v14M74 74v14"/>',
+'<path d="M20 52h60c0 18-14 30-30 30S20 70 20 52z"/><path d="M14 52h72"/><path d="M38 40c-4-6 4-10 0-18M50 40c-4-6 4-10 0-18M62 40c-4-6 4-10 0-18"/>',
+'<path d="M14 40c20 0 34-4 44-12 8-6 20-4 20 6s-12 10-16 4"/><path d="M14 56h56c10 0 16 8 12 14s-14 4-14-2"/><path d="M14 72c14 0 24 2 30 8"/>',
+'<path d="M50 20l30 40-30-10-30 10z"/><path d="M50 50v34"/><path d="M42 84h16"/><circle cx="50" cy="32" r="3"/>',
+'<path d="M22 40h56l-6 32c-2 8-10 12-22 12s-20-4-22-12z"/><path d="M18 40h64"/><path d="M78 48c10 0 10 16-2 16"/><path d="M34 54c10 6 22 6 32 0"/>',
+'<path d="M28 90V34c0-12 10-22 22-22s22 10 22 22v56"/><path d="M28 90h44"/><path d="M38 90V40c0-6 6-12 12-12s12 6 12 12v50"/><path d="M50 28v62"/><circle cx="45" cy="60" r="1.8" fill="currentColor"/><circle cx="55" cy="60" r="1.8" fill="currentColor"/>',
+'<path d="M10 82l20-40 14 18 16-32 30 54z"/><path d="M30 42l6 14M60 28l-4 20 10 10"/><path d="M10 82h80"/>',
+'<circle cx="46" cy="48" r="30"/><circle cx="46" cy="48" r="24"/><path d="M46 24v48M22 48h48"/><path d="M68 70l16 18"/><circle cx="86" cy="90" r="3"/>'];
+
+const face=(i)=>`<div class="fc"><i class="crn"></i><span class="rn">${RN[i]}</span><svg class="ic" viewBox="0 0 100 100">${IC[i]}</svg><span class="nm">${C[i].n}</span></div>`;
+const cardEl=(i,flip)=>`<div class="cd${flip?" flip":""}"><div class="in"><div class="bk"></div>${face(i)}</div></div>`;
+// today's card
+(function(){const d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7919%24,c=C[k];
+$("today").innerHTML=`<div class="mini">${cardEl(k,true)}</div><div><div class="tcap">Өнөөдрийн захиа · ${d.getMonth()+1}/${d.getDate()}</div><p class="tq">“${c.q}”</p><p style="font-size:12px;color:var(--mute);margin-top:6px">${c.n} — ${c.k}</p></div>`;})();
+$("topics").innerHTML=TOP.map(t=>`<button data-t="${t[0]}"${t[0]===topic?' class="on"':""}>${t[1]}<small>${t[2]}</small></button>`).join("");
+$("topics").onclick=e=>{const b=e.target.closest("button");if(!b)return;topic=b.dataset.t;[...$("topics").children].forEach(x=>x.classList.toggle("on",x===b))};
+(function(){const s=$("y");for(let y=2008;y>=1950;y--)s.add(new Option(y,y));s.value=1992})();
+$("go").onclick=()=>{picks=[];const order=[...Array(24).keys()].sort(()=>Math.random()-.5);
+$("deck").innerHTML=order.map(i=>`<button class="cd" data-i="${i}"><div class="in"><div class="bk"></div>${face(i)}</div></button>`).join("");
+$("cnt").textContent="0 / 3";$("form").classList.add("hide");$("pick").classList.remove("hide");scrollTo(0,0)};
+$("deck").onclick=e=>{const b=e.target.closest(".cd");if(!b||b.classList.contains("pick")||picks.length>=3)return;b.classList.add("pick");picks.push(+b.dataset.i);$("cnt").textContent=picks.length+" / 3";
+if(picks.length===3){[...$("deck").children].forEach(x=>{if(!x.classList.contains("pick"))x.classList.add("dim")});
+setTimeout(()=>{const nm=($("nm").value||"").trim()||"Ач минь";const a=[nm,+$("y").value,topic,picks];saveLast(a);show(...a)},900)}};
+function show(nm,y,tp,pk){
+const sig=JSON.stringify([nm,y,tp,pk]);
+try{if(localStorage.getItem(LKEY)==="1"){localStorage.setItem(LKEY+"_paid",sig);localStorage.removeItem(LKEY)}unlocked=!!window.TZ_ACTIVE||localStorage.getItem(LKEY+"_paid")===sig}catch(e){}
+const I=info(y),T=TOP.find(t=>t[0]===tp),cs=pk.map(i=>C[i]);
+$("form").classList.add("hide");$("pick").classList.add("hide");
+let h=`<p class="kicker">${T[1]} · ${I.el} ${I.a} жил</p><h1 style="font-size:32px">${nm}, таны <i>гурван захиас</i></h1>
+<div class="spread">${pk.map((i,k)=>`<div>${cardEl(i,false)}<div class="pos">${POS[k].replace(" · ","<br>")}</div></div>`).join("")}</div>`;
+const read=(k)=>{const c=cs[k];return `<div class="cardread"><div class="h"><b>${c.n}</b><span>${POS[k].split(" · ")[0]}</span></div><p class="k">${c.k}</p><p class="q">“${c.q}”</p><p>${c[tp]}</p></div>`};
+h+=read(0);
+const full=`${read(1)}${read(2)}
+<div class="letter"><p>${nm} минь,</p><p>${I.el} махбодтой ${I.a} жилийн хүүхэд минь, би чамайг сайн мэднэ. ${cs[0].n} бэлгэдэл чиний өнгөрснийг тэтгэж ирсэн бол одоо ${cs[1].n} бэлгэдэл «${cs[1].k.toLowerCase()}» гэдгийг сануулж байна.</p><p>Асуултын чинь хувьд хамгийн чухал нь: ${cs[2][tp]}</p><p>Би үргэлж чиний ард байна. ${cs[2].q}</p><p class="sig">— Сахиус тань</p></div>
+${sec("Хийх зүйл",ul([cs[0].a,cs[1].a,cs[2].a]))}
+${sec("Зайлсхийх",ul([cs[0].z,cs[1].z,cs[2].z]))}
+${sec("Таны аз",`<p>Азын өнгө: <b>${ECOL[I.el]}</b>. Хүч өгөх махбод: <b>${Object.keys(GEN).find(k=>GEN[k]===I.el)}</b>. Таны ${I.a} жилд энэ гурван захиас ${pk.reduce((a,b)=>a+b,0)%2?"сарын эхний хагаст":"сарын сүүлийн хагаст"} илүү тод биелнэ.</p>`)}
+<button class="btn line" onclick="shareIt()">Захиасаа хуваалцах</button>`;
+h+=unlocked?full:`<div class="blur">${read(1)}${read(2)}</div>${lockBox("Одоо ба ирээдүйн хоёр захиас, сахиусны бүтэн захидал, хийх ба зайлсхийх зүйлс, азын өнгө.")}`;
+h+=`<button class="btn line" onclick="location.href=location.pathname">Дахин асуух</button>`;
+$("out").innerHTML=h;$("out").classList.remove("hide");scrollTo(0,0);
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll(".spread .cd").forEach((c,k)=>setTimeout(()=>c.classList.add("flip"),k*450)),200));
+}
+function shareIt(){const u=location.origin+location.pathname;if(navigator.share)navigator.share({title:"Сахиусны захиа",text:"Надад сахиуснаас захиа ирлээ ✨ Та ч гэсэн хөзрөө сугалаад үзээрэй:",url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast("Холбоос хуулагдлаа")}}
+if(!PAY_URL){lockBox=d=>`<div class="lock"><h2>Бүтэн захиа</h2><p>${d}</p><a class="btn" style="opacity:.5">Удахгүй нээгдэнэ</a></div>`}
+afterLoad();
+
+(function(){const c=$("sky"),x=c.getContext("2d");function d(){c.width=innerWidth;c.height=innerHeight;let s=5;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=0;i<60;i++){x.fillStyle=`rgba(236,230,218,${.08+r()*.35})`;x.beginPath();x.arc(r()*c.width,r()*c.height,r()*1+.3,0,7);x.fill()}}d();addEventListener("resize",d)})();
+</script>
+</body>
+</html>
