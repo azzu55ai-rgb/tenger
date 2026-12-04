@@ -1,6 +1,6 @@
 // Byl төлбөр ормогц энд мэдэгдэл ирнэ → 30 хоногийн эрх бүртгэнэ (AzuJoy-тэй ижил загвар)
 import crypto from "node:crypto";
-import { json, normPhone, saveOrder, orders, DAYS, bylCheckout } from "../lib/common.mjs";
+import { json, normPhone, saveOrder, orders, DAYS, bylCheckout, findPhone } from "../lib/common.mjs";
 
 function validSig(raw, header) {
   const secret = (process.env.BYL_WEBHOOK_SECRET || "").trim().replace(/^["\']|["\']$/g, "");
@@ -40,7 +40,7 @@ export default async (req) => {
   await saveOrder({
     ...(prev || {}),
     id: String(c.id),
-    phone: normPhone(c.phone_number) || prev?.phone || "",
+    phone: normPhone(c.phone_number) || findPhone(c) || prev?.phone || "",
     email: c.customer_email || prev?.email || "",
     amount: c.amount_total ?? prev?.amount ?? null,
     days: prev?.days || DAYS,

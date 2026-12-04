@@ -112,7 +112,7 @@ window.edit=id=>{const o=D.orders.find(x=>x.id===id)||{};$('#fT').textContent=id
   $('#eId').value=o.id||'';$('#eId').disabled=!!id;$('#ePh').value=o.phone||'';$('#eDa').value=o.days||30;$('#eAm').value=o.amount??'';$('#eNo').value=o.note||'';$('#vm').textContent='';
   $('#form').classList.add('show');$('#form').scrollIntoView({behavior:'smooth'})};
 window.verify=async()=>{const id=$('#eId').value.trim();if(!id)return;$('#vm').textContent='Шалгаж байна…';const r=await api('POST',{action:'verify',id});const b=r.byl||{};
-  $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone};
+  $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone;if(!b.phone&&b.raw)$('#vm').textContent+=' · Дугаар олдсонгүй. Byl-ийн өгөгдөл: '+JSON.stringify(b.raw).slice(0,600)};
 window.save=async()=>{const r=await api('POST',{action:'save',id:$('#eId').value.trim(),phone:$('#ePh').value,days:$('#eDa').value,amount:$('#eAm').value,note:$('#eNo').value});
   if(r.ok){$('#form').classList.remove('show');load()}else alert(r.error||'Алдаа')};
 window.del=async id=>{if(!confirm('#'+id+' төлбөрийг устгах уу? Эрх нь буурна.'))return;await api('POST',{action:'delete',id});load()};

@@ -69,5 +69,15 @@ export async function bylCheckout(id) {
   });
   if (!r.ok) return { error: `Byl ${r.status}` };
   const d = (await r.json()).data || {};
-  return { status: d.status, amount: d.amount_total, email: d.customer_email, phone: d.phone_number, created_at: d.created_at };
+  return { status: d.status, amount: d.amount_total, email: d.customer_email, phone: findPhone(d), created_at: d.created_at, raw: d };
+}
+
+// Byl-ийн өгөгдлийн аль ч түвшинд "phone" гэсэн талбараас утасны дугаар хайна
+export function findPhone(o, depth = 0) {
+  if (!o || typeof o !== "object" || depth > 5) return "";
+  for (const [k, v] of Object.entries(o)) {
+    if (/phone|utas|mobile/i.test(k) && (typeof v === "string" || typeof v === "number")) { const p = normPhone(v); if (p) return p; }
+  }
+  for (const v of Object.values(o)) { const p = findPhone(v, depth + 1); if (p) return p; }
+  return "";
 }
