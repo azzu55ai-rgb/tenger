@@ -58,3 +58,16 @@ export function status(os) {
   const left = Math.ceil((end - Date.now()) / DAY);
   return { active: end > Date.now(), expires: end ? new Date(end).toISOString() : null, daysLeft: Math.max(0, left) };
 }
+
+// Byl API-аас checkout-ийг шууд шалгана (webhook-ийн гарын үсэг таарахгүй үед ч үнэн эсэхийг баталгаажуулна)
+export async function bylCheckout(id) {
+  const tok = (process.env.BYL_TOKEN || "").trim().replace(/^["']|["']$/g, "");
+  const pid = (process.env.BYL_PROJECT_ID || "").trim().replace(/^["']|["']$/g, "");
+  if (!tok || !pid) return { error: "BYL_TOKEN / BYL_PROJECT_ID тохируулаагүй" };
+  const r = await fetch(`https://byl.mn/api/v1/projects/${pid}/checkouts/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${tok}`, Accept: "application/json" },
+  });
+  if (!r.ok) return { error: `Byl ${r.status}` };
+  const d = (await r.json()).data || {};
+  return { status: d.status, amount: d.amount_total, email: d.customer_email, phone: d.phone_number, created_at: d.created_at };
+}

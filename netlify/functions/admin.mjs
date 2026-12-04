@@ -1,16 +1,5 @@
 // Зөвхөн танд: бүх төлбөр, эрхийн хугацаа, гараар нэмэх / сунгах / дугаар холбох
-import { json, checkAdmin, listOrders, saveOrder, orders, normPhone, status, DAYS } from "../lib/common.mjs";
-
-async function bylCheckout(id) {
-  const tok = process.env.BYL_TOKEN, pid = process.env.BYL_PROJECT_ID;
-  if (!tok || !pid) return { error: "BYL_TOKEN / BYL_PROJECT_ID тохируулаагүй" };
-  const r = await fetch(`https://byl.mn/api/v1/projects/${pid}/checkouts/${encodeURIComponent(id)}`, {
-    headers: { Authorization: `Bearer ${tok}`, Accept: "application/json" },
-  });
-  if (!r.ok) return { error: `Byl ${r.status}` };
-  const d = (await r.json()).data || {};
-  return { status: d.status, amount: d.amount_total, email: d.customer_email, phone: d.phone_number, created_at: d.created_at };
-}
+import { json, checkAdmin, listOrders, saveOrder, orders, normPhone, status, DAYS, bylCheckout } from "../lib/common.mjs";
 
 async function intents() {
   const st = orders();
