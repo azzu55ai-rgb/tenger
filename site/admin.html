@@ -20,7 +20,7 @@ button.l{background:#26305e;color:var(--ink)}button.r{background:#3a2030;color:#
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .form{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;display:none}.form.show{display:block}
 .form label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--soft)}
-.msg{font-size:13px;color:var(--soft);margin-top:6px}
+.msg{font-size:13px;color:var(--soft);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hint{background:#1c2654;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
 .hint button{padding:6px 10px;min-height:36px;font-size:13px;margin:4px 4px 0 0}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--card);padding:10px;border-radius:12px}
@@ -112,7 +112,7 @@ window.edit=id=>{const o=D.orders.find(x=>x.id===id)||{};$('#fT').textContent=id
   $('#eId').value=o.id||'';$('#eId').disabled=!!id;$('#ePh').value=o.phone||'';$('#eDa').value=o.days||30;$('#eAm').value=o.amount??'';$('#eNo').value=o.note||'';$('#vm').textContent='';
   $('#form').classList.add('show');$('#form').scrollIntoView({behavior:'smooth'})};
 window.verify=async()=>{const id=$('#eId').value.trim();if(!id)return;$('#vm').textContent='Шалгаж байна…';const r=await api('POST',{action:'verify',id});const b=r.byl||{};
-  $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone;if(!b.phone&&b.raw)$('#vm').textContent+=' · Дугаар олдсонгүй. Byl-ийн өгөгдөл: '+JSON.stringify(b.raw).slice(0,600)};
+  $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone;if(!b.phone&&b.raw)$('#vm').textContent+=' · Дугаар олдсонгүй. Byl-ийн өгөгдөл: '+JSON.stringify(b.raw,null,1)};
 window.save=async()=>{const r=await api('POST',{action:'save',id:$('#eId').value.trim(),phone:$('#ePh').value,days:$('#eDa').value,amount:$('#eAm').value,note:$('#eNo').value});
   if(r.ok){$('#form').classList.remove('show');load()}else alert(r.error||'Алдаа')};
 window.del=async id=>{if(!confirm('#'+id+' төлбөрийг устгах уу? Эрх нь буурна.'))return;await api('POST',{action:'delete',id});load()};
