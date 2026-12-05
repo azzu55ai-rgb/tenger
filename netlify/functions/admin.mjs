@@ -10,6 +10,18 @@ async function intents() {
   });
 }
 
+// Сүүлийн 7 хоногийн алхам бүрийн тоо
+async function funnel() {
+  const st = orders();
+  const { blobs } = await st.list({ prefix: "e/" });
+  const out = {};
+  for (const b of blobs) {
+    const [, d, e] = b.key.split("/");
+    (out[d] ||= {})[e] = (out[d][e] || 0) + 1;
+  }
+  return Object.fromEntries(Object.entries(out).sort().slice(-7));
+}
+
 export default async (req) => {
   if (!process.env.ADMIN_PASSWORD) return json({ ok: false, error: "ADMIN_PASSWORD тохируулаагүй (Netlify-д нэмээд дахин deploy хийнэ үү)" }, 503);
   if (!checkAdmin(req)) return json({ ok: false, error: "Нууц үг буруу" }, 401);
@@ -20,7 +32,7 @@ export default async (req) => {
     const byPhone = {};
     for (const o of os) if (o.phone) (byPhone[o.phone] ||= []).push(o);
     const people = Object.entries(byPhone).map(([phone, list]) => ({ phone, ...status(list), count: list.length, opens: list.reduce((a, o) => a + (o.opens || []).length, 0) }));
-    return json({ ok: true, orders: os, people, intents: await intents(), days: DAYS });
+    return json({ ok: true, orders: os, people, intents: await intents(), days: DAYS, funnel: await funnel() });
   }
 
   let b = {};

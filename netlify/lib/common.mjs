@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
-export const DAYS = 30;          // Нэг төлбөр = 30 хоногийн эрх
+export const DAYS = 365;         // Нэг удаагийн төлбөр = 1 жилийн эрх
 export const PRICE = 4900;
 const DAY = 864e5;
 

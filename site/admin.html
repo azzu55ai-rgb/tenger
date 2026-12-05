@@ -38,6 +38,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--ca
     <div class="st"><b id="sA">0</b><small>Идэвхтэй эрх</small></div>
     <div class="st"><b id="sE">0</b><small>7 хоногт дуусах</small></div>
   </div>
+  <div id="fun" style="background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13px"></div>
   <input id="f" placeholder="🔍 Утас эсвэл checkout дугаараар хайх" inputmode="search" oninput="draw()">
   <div class="tabs" id="tabs">
     <button class="on" data-t="all">Бүгд</button>
@@ -52,7 +53,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--ca
     <label>Checkout дугаар (баримтаас, байхгүй бол хоосон)</label>
     <div class="row" style="margin:0;flex-wrap:nowrap"><input id="eId" placeholder="ж: 136663"><button class="l" onclick="verify()">Byl-ээс шалгах</button></div><div class="msg" id="vm"></div>
     <label>Утасны дугаар</label><input id="ePh" inputmode="numeric" placeholder="99xxxxxx">
-    <label>Хэдэн хоног</label><input id="eDa" inputmode="numeric" value="30">
+    <label>Хэдэн хоног</label><input id="eDa" inputmode="numeric" value="365">
     <label>Дүн (₮)</label><input id="eAm" inputmode="numeric" placeholder="4900">
     <label>Тэмдэглэл</label><input id="eNo" placeholder="ж: QPay QR-аар шууд төлсөн">
     <div class="row"><button class="g" onclick="save()">Хадгалах</button><button class="l" onclick="$('#form').classList.remove('show')">Болих</button></div>
@@ -79,7 +80,13 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // Дугааргүй төлбөрийн ойролцоо (±40 мин) сайтад дугаар оруулсан хүмүүс
 const near=o=>{const t=new Date(o.paid_at).getTime();return [...new Set(D.intents.filter(i=>Math.abs(new Date(i.at).getTime()-t)<40*60e3).map(i=>i.phone))]};
 
+function drawFunnel(){
+  const F=D.funnel||{},days=Object.keys(F).sort().reverse(),steps=[["visit","Орсон"],["spin","Эргүүлсэн"],["bag_seen","Тайлал харсан"],["price_seen","Үнэ харсан"],["pay_click","Төлөх дарсан"],["pay_go","Byl руу орсон"]];
+  if(!days.length){$('#fun').innerHTML='<b>Алхмын тоо</b><div class="msg">Одоогоор өгөгдөл алга.</div>';return}
+  $('#fun').innerHTML='<b>Алхмын тоо (өдрөөр)</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px"><tr><td></td>'+days.map(d=>'<td style="text-align:right;padding:3px 6px;color:var(--soft)">'+esc(d.slice(5))+'</td>').join('')+'</tr>'+steps.map(([k,l])=>'<tr><td style="padding:3px 0">'+l+'</td>'+days.map(d=>'<td style="text-align:right;padding:3px 6px">'+((F[d]||{})[k]||0)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
 function draw(){
+  drawFunnel();
   const q=$('#f').value.trim(),os=D.orders,now=new Date();
   $('#sM').textContent=fmt(os.filter(o=>{const d=new Date(o.paid_at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).reduce((a,o)=>a+(Number(o.amount)||0),0));
   $('#sA').textContent=D.people.filter(p=>p.active).length;
@@ -101,15 +108,15 @@ function draw(){
     return `<div class="o"><div class="top"><span>${when(o.paid_at)} · #${esc(o.id)} · ${esc(o.source||'')} · ${o.days||30} хоног</span><b style="color:var(--gold)">${fmt(o.amount)}</b></div>
       ${o.phone?`<a class="ph" href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>`:'<span class="ph" style="color:var(--soft)">Утасгүй</span>'}
       <div>${tag}</div>${opens?`<div class="msg">Багцаа ${opens} удаа нээсэн</div>`:''}${o.note?`<div class="msg">📝 ${esc(o.note)}</div>`:''}
-      <div class="row">${o.phone?`<button class="g" onclick="ext('${esc(o.phone)}')">+30 хоног</button><button class="l" onclick="copyMsg('${esc(o.phone)}',this)">Мессеж хуулах</button>`:''}<button class="l" onclick="edit('${esc(o.id)}')">Засах</button><button class="r" onclick="del('${esc(o.id)}')">Устгах</button></div></div>`}).join(''):'<p class="msg">Энд одоогоор юу ч алга. Төлбөр ормогц автоматаар гарч ирнэ.</p>';
+      <div class="row">${o.phone?`<button class="g" onclick="ext('${esc(o.phone)}')">+1 жил</button><button class="l" onclick="copyMsg('${esc(o.phone)}',this)">Мессеж хуулах</button>`:''}<button class="l" onclick="edit('${esc(o.id)}')">Засах</button><button class="r" onclick="del('${esc(o.id)}')">Устгах</button></div></div>`}).join(''):'<p class="msg">Энд одоогоор юу ч алга. Төлбөр ормогц автоматаар гарч ирнэ.</p>';
 }
 window.draw=draw;
 window.attach=async(id,phone)=>{const o=D.orders.find(x=>x.id===id);await api('POST',{action:'save',id,phone,days:o.days,amount:o.amount,note:o.note});load()};
-window.ext=async phone=>{if(!confirm(phone+' дугаарт 30 хоног нэмэх үү?'))return;await api('POST',{action:'extend',phone,days:30});load()};
+window.ext=async phone=>{if(!confirm(phone+' дугаарт 1 жилийн эрх нэмэх үү?'))return;await api('POST',{action:'extend',phone,days:365});load()};
 window.copyMsg=async(phone,btn)=>{const p=person(phone);const t=`Сайн байна уу! Таны Тэнгэрийн багц нээгдлээ 🙏 ${p?.expires?day(p.expires)+' хүртэл ':''}хүчинтэй.\n${location.origin}/#bagts хаягаар орж ${phone} дугаараа оруулаад нээгээрэй.`;
   try{await navigator.clipboard.writeText(t);btn.textContent='✓ Хуулагдлаа'}catch(e){prompt('Хуулж аваарай:',t)}};
 window.edit=id=>{const o=D.orders.find(x=>x.id===id)||{};$('#fT').textContent=id?'Төлбөр засах':'Төлбөр нэмэх';
-  $('#eId').value=o.id||'';$('#eId').disabled=!!id;$('#ePh').value=o.phone||'';$('#eDa').value=o.days||30;$('#eAm').value=o.amount??'';$('#eNo').value=o.note||'';$('#vm').textContent='';
+  $('#eId').value=o.id||'';$('#eId').disabled=!!id;$('#ePh').value=o.phone||'';$('#eDa').value=o.days||365;$('#eAm').value=o.amount??'';$('#eNo').value=o.note||'';$('#vm').textContent='';
   $('#form').classList.add('show');$('#form').scrollIntoView({behavior:'smooth'})};
 window.verify=async()=>{const id=$('#eId').value.trim();if(!id)return;$('#vm').textContent='Шалгаж байна…';const r=await api('POST',{action:'verify',id});const b=r.byl||{};
   $('#vm').textContent=b.error?('⚠️ '+b.error):(b.status==='complete'?'✅ Төлөгдсөн':'⏳ '+b.status)+' · '+fmt(b.amount)+(b.phone?' · '+b.phone:'');if(b.amount&&!$('#eAm').value)$('#eAm').value=b.amount;if(b.phone&&!$('#ePh').value)$('#ePh').value=b.phone;if(!b.phone&&b.raw)$('#vm').textContent+=' · Дугаар олдсонгүй. Byl-ийн өгөгдөл: '+JSON.stringify(b.raw,null,1)};

@@ -103,63 +103,100 @@ header p{margin:0;color:var(--mute);font-size:15px}
   <div class="part"><h3><small>Өнөөдрийн бэлгэ</small></h3><div class="omen" id="omen"></div></div>
   <div class="tailal"><h3>Тайлал</h3><p id="tailal"></p></div>
   <div class="paid">
-    <p>Сахиусны бүтэн захиа, 2027 оны зурхай, фэн шуй зэрэг 7 уншлага</p>
-    <a class="btn" href="#bagts">Тэнгэрийн багцыг үзэх</a>
+    <p>Таны хослолын үргэлжлэл: сахиусны захиа, 2027 оны зурхай, фэн шуй зэрэг 7 тайлал</p>
+    <a class="btn" href="#bagts">Үргэлжлэлийг харах ↓</a>
   </div>
 </section>
 
 <style>
-.bag{margin-top:26px;background:linear-gradient(180deg,#221a4a,#141c44);border:1px solid var(--gold2);border-radius:22px;padding:22px 20px;scroll-margin-top:16px}
-.bag h2{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
-.bag .price{color:var(--gold);font-weight:600;margin:0 0 14px}
-.bag ul{list-style:none;padding:0;margin:0 0 6px}
-.bag li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
-.bag li b{color:var(--gold);font-weight:600;flex:none}
-.anchor{color:var(--mute);font-size:14px;margin:8px 0 14px}
-.anchor s{opacity:.7}
+.bag{margin-top:26px;background:linear-gradient(180deg,#221a4a,#141c44);border:1px solid var(--gold2);border-radius:22px;padding:22px 18px;scroll-margin-top:16px}
+.bag h2{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.bag .lead{color:var(--mute);margin:0 0 16px;font-size:15px}
+.rc{position:relative;padding:16px;border-radius:16px;background:#0b1131;border:1px solid var(--line);margin-top:10px;overflow:hidden}
+.rc h3{margin:0 0 6px;font-size:21px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;align-items:baseline}
+.btn{text-decoration:none}
+.rc h3 small{font:500 12px Manrope,sans-serif;color:var(--gold);white-space:nowrap}
+.rc p{margin:0;font-size:15px}
+.rc .blur{filter:blur(5px);opacity:.55;user-select:none;margin-top:6px;font-size:15px}
+.rc .lock{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--gold);background:#0b1131;padding:2px 8px;border-radius:99px;border:1px solid var(--gold2)}
+.pricebox{margin-top:18px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#2b2253,#1d1a48);border:1px solid var(--gold2);scroll-margin-top:16px}
+.pricebox .big{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;line-height:1;margin:0;color:var(--gold);font-weight:600}
+.pricebox .sub{margin:4px 0 12px;color:var(--mute);font-size:14px}
+.checks{list-style:none;padding:0;margin:0 0 8px}
+.checks li{padding:5px 0;font-size:15px;display:flex;gap:8px}
+.checks li b{color:#3fbf95;flex:none}
+.anchor{color:var(--mute);font-size:13px;margin:6px 0 4px}
 .bag label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .two .btn{margin-top:0}
 .btn.ghost{background:#0b1131;color:var(--ink);border:1px solid var(--gold2)}
 .box{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#0b1131;border:1px solid var(--line);font-size:15px}
-.box.show{display:block}
-.box.ok{border-color:#3fbf95}
-.box.warn{border-color:#e8796b}
+.box.show{display:block}.box.ok{border-color:#3fbf95}.box.warn{border-color:#e8796b}
 .unl{display:none;margin-top:14px}.unl.show{display:block}
 .unl a{display:block;padding:14px;border-radius:14px;background:#0b1131;border:1px solid var(--line);margin-top:8px;color:var(--ink);text-decoration:none}
 .unl a small{display:block;color:var(--mute)}
+.sticky{position:sticky;bottom:12px;z-index:3;margin-top:14px}
+.sticky .btn{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.trust{margin-top:18px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#0b1131;font-size:15px}
+.trust p{margin:0 0 10px}
+.trust .row{display:flex;flex-wrap:wrap;gap:8px}
+.trust .row a{flex:1 1 140px;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--gold2);color:var(--ink);text-decoration:none;min-height:44px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badges span{font-size:12px;padding:4px 10px;border-radius:99px;background:#121a3d;border:1px solid var(--line);color:var(--mute)}
+.faq{margin-top:14px}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+.faq p{margin:8px 0 0;color:var(--mute);font-size:15px}
 </style>
 <section class="bag" id="bagts" aria-label="Тэнгэрийн багц">
-  <h2>Тэнгэрийн багц</h2>
-  <p class="price">30 хоног · 4,900₮</p>
-  <ul>
-    <li><b>✦</b>Сахиусны бүтэн захиа</li>
-    <li><b>✦</b>2027 Гал хонин жилийн зурхай</li>
-    <li><b>✦</b>Фэн шуй: азтай зүг, өрөө бүрийн зөвлөгөө</li>
-    <li><b>✦</b>Тоон зурхай</li>
-    <li><b>✦</b>Хосын тохироо</li>
-    <li><b>✦</b>Зүүдний тайлал</li>
-    <li><b>✦</b>Төрсөн өдрийн тайлал</li>
-  </ul>
-  <p class="anchor">Тусад нь авбал <s>27,400₮</s>. Багцаар 30 хоног бүгдийг нь хязгааргүй уншина.</p>
+  <h2 id="bagTitle">Таны бэлгэдлийн үргэлжлэл: 7 тайлал</h2>
+  <p class="lead" id="bagLead">Үнэгүй захиа бол эхлэл нь. Доорх тайлал бүрийн эхний хэсгийг үзээд, бүтнээр нь нэг удаагийн төлбөрөөр нээгээрэй.</p>
+  <div id="cards"></div>
 
-  <label for="ph">Утасны дугаар (эрх тань энэ дугаарт нээгдэнэ)</label>
-  <input class="name" id="ph" inputmode="numeric" maxlength="12" placeholder="99xxxxxx" autocomplete="tel" style="margin-top:0">
-  <div class="two" style="margin-top:10px">
-    <button class="btn" id="payBtn" disabled>Төлөх · 4,900₮</button>
-    <button class="btn ghost" id="openBtn">Багцаа нээх</button>
+  <div class="pricebox" id="price">
+    <p class="big">4,900₮</p>
+    <p class="sub">Нэг удаа төлнө · 7 тайлал бүгд</p>
+    <ul class="checks">
+      <li><b>✓</b>Сар бүр төлбөр авахгүй, автоматаар сунгахгүй</li>
+      <li><b>✓</b>7 тайлал нэг жилийн турш танд нээлттэй</li>
+      <li><b>✓</b>Утасны дугаараараа хаанаас ч нэвтэрнэ, нууц үг хэрэггүй</li>
+    </ul>
+    <p class="anchor">Өмнө нь тайлал бүрийг тусад нь 4,900₮-өөр зардаг байсан. Багцаар нэг тайлал ~700₮-д ногдоно.</p>
+    <label for="ph">Утасны дугаар</label>
+    <input class="name" id="ph" inputmode="numeric" maxlength="12" placeholder="99xxxxxx" autocomplete="tel" style="margin-top:0">
+    <div class="two" style="margin-top:10px">
+      <button class="btn" id="payBtn" disabled>Төлөх · 4,900₮</button>
+      <button class="btn ghost" id="openBtn">Аль хэдийн төлсөн</button>
+    </div>
+    <div class="box" id="confirm">
+      <p style="margin:0 0 10px"><b id="cPh"></b> дугаарт 7 тайлал нээгдэнэ. Byl-ийн төлбөрийн хуудсан дээр <b>яг энэ дугаараа</b> бичээрэй.</p>
+      <a class="btn" id="goPay" href="#" target="_blank" rel="noopener">Зөв, QPay-ээр төлөх</a>
+      <p class="hint" style="text-align:left">Төлсний дараа энд буцаж ирээд "Аль хэдийн төлсөн" дээр дарна.</p>
+    </div>
+    <div class="box" id="res"></div>
+    <div class="unl" id="unl"></div>
   </div>
 
-  <div class="box" id="confirm">
-    <p style="margin:0 0 10px"><b id="cPh"></b> дугаарт 30 хоногийн эрх нээгдэнэ. Byl-ийн төлбөрийн хуудсан дээр <b>яг энэ дугаараа</b> бичээрэй.</p>
-    <a class="btn" id="goPay" href="#" target="_blank" rel="noopener">Зөв, төлбөр рүү орох</a>
-    <p class="hint" style="text-align:left">Төлсний дараа энд буцаж ирээд "Багцаа нээх" дээр дарна.</p>
+  <div class="trust">
+    <p><b>Бид хэн бэ?</b> Тэнгэрийн зурлага бол Монгол зурхай, Хөх тэнгэрийн бэлгэдлийг орчин үеийн хэлбэрээр хүргэдэг Монгол брэнд. Асуух зүйл байвал бичээрэй, бодит хүн хариулна.</p>
+    <div class="row">
+      <a href="https://ig.me/m/tengeriin.zurlaga" rel="noopener">Instagram-аар асуух</a>
+      <a href="https://www.instagram.com/tengeriin.zurlaga/" rel="noopener">Манай хуудас</a>
+    </div>
+    <div class="badges"><span>QPay</span><span>Byl.mn төлбөр</span><span>Нэг удаагийн төлбөр</span><span>Нууц үггүй нэвтрэлт</span></div>
   </div>
-  <div class="box" id="res"></div>
-  <div class="unl" id="unl"></div>
+
+  <div class="faq">
+    <details><summary>Энэ лам, бөөгийн үзлэг үү?</summary><p>Үгүй. Монгол зурхай, Хөх тэнгэрийн бэлгэдэлд суурилсан эргэцүүлэл, зөвлөмж юм. Засал, ном уншуулах хэрэгтэй бол хийд, лам хуврагт хандаарай.</p></details>
+    <details><summary>Дахин төлбөр авах уу?</summary><p>Үгүй. Нэг удаа төлнө, сар бүр автоматаар суутгахгүй. 7 тайлал нэг жилийн турш нээлттэй.</p></details>
+    <details><summary>Яагаад утасны дугаар асуудаг вэ?</summary><p>Нууц үгийн оронд л ашиглана. Дараа нь өөр утас, өөр хөтчөөс дугаараа оруулаад тайлалдаа шууд орно. Дугаарыг тань өөр зорилгоор ашиглахгүй.</p></details>
+    <details><summary>Төлсөн ч нээгдэхгүй бол яах вэ?</summary><p>Төлбөрийн баримтаа Instagram-аар илгээгээрэй, бодит хүн шалгаад нээж өгнө.</p></details>
+  </div>
+
+  <div class="sticky"><a class="btn" href="#price" id="stickyBtn">Бүх 7 тайллыг нээх · 4,900₮</a></div>
 </section>
 
-<p class="foot">Бэлгэдэл нь сэтгэл сэргээх, бодуулах зорилготой.<br>
+<p class="foot">Монгол зурхай, Хөх тэнгэрийн бэлгэдэлд суурилсан эргэцүүлэл. Эрүүл мэнд, хуулийн асуудлаар мэргэжлийн хүнд хандаарай.<br>
 <button id="reset" type="button" hidden>Демо: дахин эргүүлэх</button></p>
 </div>
 
@@ -363,7 +400,7 @@ function build(res,v,name){
   const $=id=>document.getElementById(id);
   $("rare").style.display=rare?"block":"none";
   $("title").textContent="Өнөөдрийн бэлгэдэл: "+R[0][a][1]+" · "+R[1][b][1]+" · "+R[2][c][1];
-  $("greet").textContent=(name?name+", ":"")+"өвөг дээдэс тань өнөөдөр танд ийн захиж байна.";
+  $("greet").textContent=(name?name+", ":"")+"Хөх тэнгэрийн бэлгэдэл өнөөдөр танд ийн өгүүлж байна.";
   $("h0").innerHTML="<small>Тэнгэр</small>"; $("h0").append(R[0][a][1]);
   $("h1").innerHTML="<small>Сүлд</small>"; $("h1").append(R[1][b][1]);
   $("h2").innerHTML="<small>Өвгөдийн бэлэг</small>"; $("h2").append(R[2][c][1]);
@@ -376,6 +413,7 @@ function build(res,v,name){
   $("tailal").textContent=rare?RARE_TAILAL:TA[a][b]+" "+TB[c][a];
   const m=$("msg"); m.classList.remove("show"); void m.offsetHeight; m.classList.add("show");
   if(rare){$("machine").classList.add("win")}
+  renderCards(res);
 }
 
 const btn=document.getElementById("spin"), hint=document.getElementById("hint"), nameEl=document.getElementById("name");
@@ -420,7 +458,7 @@ if(saved&&saved.d===today()){
 }
 
 
-// ===== ТЭНГЭРИЙН БАГЦ: 30 хоногийн эрх, утасны дугаараар =====
+// ===== ТЭНГЭРИЙН БАГЦ: нэг удаагийн төлбөр (1 жил), утасны дугаараар =====
 if(location.hash==="#demo") document.getElementById("reset").hidden=false;
 const ph=document.getElementById("ph"), payBtn=document.getElementById("payBtn"), openBtn=document.getElementById("openBtn");
 const box=document.getElementById("res"), conf=document.getElementById("confirm"), unl=document.getElementById("unl");
@@ -430,7 +468,7 @@ const sync=()=>{payBtn.disabled=!norm8(ph.value)};
 ph.addEventListener("input",sync); sync();
 const remember=p=>{try{localStorage.setItem("tz-phone",p)}catch(e){}};
 const show=(cls,html)=>{box.className="box show "+cls;box.innerHTML=html};
-const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+"-р сарын "+d.getDate()};
+const fmtD=s=>{const d=new Date(s);return d.getFullYear()+" оны "+(d.getMonth()+1)+"-р сарын "+d.getDate()};
 
 payBtn.addEventListener("click",()=>{
   const p=norm8(ph.value); if(!p) return;
@@ -455,13 +493,13 @@ async function check(){
     const j=await r.json();
     if(!j.ok) show("warn",j.error||"Алдаа гарлаа, дахин оролдоно уу.");
     else if(j.active){
-      show("ok","✓ Эрх тань нээлттэй · "+j.daysLeft+" хоног үлдсэн ("+fmtD(j.expires)+" хүртэл)");
+      show("ok","✓ 7 тайлал тань нээлттэй ("+fmtD(j.expires)+" хүртэл). Доороос сонгоорой:");
       try{localStorage.setItem("tz-access",JSON.stringify({exp:j.expires}))}catch(e){}
       unl.innerHTML=ITEMS.map(([t,h,d])=>`<a href="${h}"><b>${t}</b><small>${d}</small></a>`).join("");
       unl.classList.add("show");
     } else if(j.everPaid){
       unl.classList.remove("show");try{localStorage.setItem("tz-access",JSON.stringify({exp:0}))}catch(e){}
-      show("warn","Таны 30 хоногийн эрх "+fmtD(j.expires)+"-нд дууссан байна. Дахин 4,900₮ төлөөд сунгаарай.");
+      show("warn","Таны эрх "+fmtD(j.expires)+"-нд дууссан байна. Дахин 4,900₮ төлөөд нээгээрэй.");
     } else {
       unl.classList.remove("show");
       show("warn","Энэ дугаарт төлбөр олдсонгүй. Дөнгөж төлсөн бол 1 минут хүлээгээд дахин дарна уу. Byl дээр өөр дугаар бичсэн бол тэр дугаараа оруулж үзээрэй. Асуудал гарвал Тэнгэрийн зурлага пэйж рүү төлбөрийн баримтаа илгээгээрэй.");
@@ -469,6 +507,38 @@ async function check(){
   }catch(e){show("warn","Холболт тасарлаа, дахин оролдоно уу.")}
   openBtn.disabled=false; openBtn.textContent="Багцаа нээх";
 }
+
+// ===== Хүний хослолд тохирсон 7 түгжээтэй урьдчилсан харагдац =====
+function renderCards(res){
+  const ESC=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const BLUR="Энэ хэсэгт таны хувийн тайлал үргэлжилнэ: юунд анхаарах, ямар өдөр, ямар зүйлээс болгоомжлох, ямар боломж ирж буйг дэлгэрэнгүй бичсэн байгаа.";
+  const t=res?R[0][res[0]][1]:"Тэнгэр", su=res?R[1][res[1]][1]:"сүлд", g=res?R[2][res[2]][1]:"бэлэг", dir=res?DIR[res[2]]:"азтай", col=res?COLOR[res[2]]:"азтай";
+  const C=[
+   ["Сахиусны бүтэн захиа","3 хөзөр",`Таны өнөөдрийн ${su} сүлд сахиусны захианд өнгөрсөн, одоо, ирээдүй гэсэн гурван хөзрөөр үргэлжилнэ. Эхний хөзөр таны…`],
+   ["2027 Гал хонин жилийн зурхай","Жилийн төлөв",`Гал хонин жил ажил, мөнгө, гэр бүлийн гурван чиглэлд хүн бүрт өөр нөлөөтэй. ${g} бэлэгтэй өдөр эхлүүлсэн таны жилийн эхний хагаст…`],
+   ["Фэн шуй","Гэрийн зүг",`Өнөөдрийн бэлгэ тань ${dir} зүгийг онцолж байна. Гэрийнхээ ${dir} хэсэгт ${col} өнгийн…`],
+   ["Тоон зурхай","Амьдралын тоо","Төрсөн огнооны тань нийлбэр тоо таны авьяас, сорилтыг илэрхийлдэг. Таны тоо…"],
+   ["Хосын тохироо","Хоёр хүн",`${t}ны бэлгэдэлтэй өдөр хайр сэтгэлийн асуудал тодорхой болох нь бий. Та хоёрын жилийн махбод…`],
+   ["Зүүдний тайлал","Зүүдээ сонгох","Сүүлд зүүдэлсэн зүүдээ сонгоод, монгол уламжлалт тайлалыг нь уншина. Жишээ нь, ус зүүдлэх нь…"],
+   ["Төрсөн өдрийн тайлал","Таны өдөр","Таны төрсөн өдөр долоо хоногийн аль гаригт таарсан нь зан чанарыг тань тодорхойлдог. Таны…"]];
+  if(res){document.getElementById("bagTitle").textContent=R[0][res[0]][1]+" · "+R[1][res[1]][1]+" · "+R[2][res[2]][1]+": үргэлжлэл";}
+  document.getElementById("cards").innerHTML=C.map(([h,tag,txt])=>`<div class="rc"><h3>${ESC(h)}<small>${ESC(tag)}</small></h3><p>${ESC(txt)}</p><p class="blur" aria-hidden="true">${BLUR}</p><span class="lock">🔒 Багцад</span></div>`).join("");
+}
+renderCards(saved&&saved.d===today()?saved.res:null);
+
+// ===== Алхам бүрийг хэмжих (хэн ч мэдээлэл өгөхгүй, зөвхөн тоо) =====
+const ev=e=>{try{fetch("/api/ev",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({e})}).catch(()=>{})}catch(x){}};
+ev("visit");
+document.getElementById("spin").addEventListener("click",()=>ev("spin"));
+payBtn.addEventListener("click",()=>ev("pay_click"));
+document.getElementById("goPay").addEventListener("click",()=>ev("pay_go"));
+const seen={};
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;ev(x.target.id==="cards"?"bag_seen":"price_seen")}
+    if(x.target.id==="price")document.querySelector(".sticky").style.visibility=x.isIntersecting?"hidden":"visible"}),{threshold:0.25});
+  io.observe(document.getElementById("cards")); io.observe(document.getElementById("price"));
+}
+
 openBtn.addEventListener("click",check);
 if(norm8(ph.value)){try{const a=JSON.parse(localStorage.getItem("tz-access")||"null");if(a&&a.exp&&new Date(a.exp)>new Date())check()}catch(e){}}
 
