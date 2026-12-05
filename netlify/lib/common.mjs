@@ -53,10 +53,22 @@ export function expiry(os) {
   return end;
 }
 
+// Багцын түвшин: "full" = бүх 7 тайлал (4,900₮, эсвэл 1,900₮ + 3,000₮, эсвэл гараар нэмсэн), "one" = зөвхөн Сахиусны захиа (1,900₮)
+export function tier(os) {
+  const since = Date.now() - DAYS * DAY;
+  const recent = os.filter((o) => new Date(o.paid_at).getTime() > since);
+  if (!recent.length) return null;
+  const amt = (o) => Number(o.amount);
+  if (recent.some((o) => !amt(o) || amt(o) >= PRICE)) return "full"; // гараар нэмсэн (дүнгүй) эсвэл бүтэн багц
+  const sum = recent.reduce((a, o) => a + (amt(o) || 0), 0);
+  return sum >= PRICE ? "full" : "one";
+}
+
 export function status(os) {
   const end = expiry(os);
   const left = Math.ceil((end - Date.now()) / DAY);
-  return { active: end > Date.now(), expires: end ? new Date(end).toISOString() : null, daysLeft: Math.max(0, left) };
+  const active = end > Date.now();
+  return { active, tier: active ? tier(os) : null, expires: end ? new Date(end).toISOString() : null, daysLeft: Math.max(0, left) };
 }
 
 // Byl API-аас checkout-ийг шууд шалгана (webhook-ийн гарын үсэг таарахгүй үед ч үнэн эсэхийг баталгаажуулна)
